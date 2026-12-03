@@ -141,9 +141,11 @@ gradle assembleRelease bundleRelease
 
 ---
 
-## 5. GitHub Actions CI 自动生成 Release 包
+## 5. GitHub Actions CI 自动发布 GitHub Release
 
-`.github/workflows/android-tv-ci.yml` 在每次推送 `TV` / `main` 分支或手动触发 `workflow_dispatch` 时，都会自动产出并上传 **`tvguardian-android-tv-release`**（含 `tvguardian-android-tv-v1.2.0-release.apk`、`tvguardian-android-tv-v1.2.0-release.aab`、`SHA256SUMS.txt`）和 **`tvguardian-android-tv-debug`** 制品。
+`.github/workflows/android-tv-ci.yml` 在每次推送 `TV` / `main` 分支、推送 `v*` 标签或手动触发 `workflow_dispatch` 时，都会自动执行全部门禁校验，并：
+1. 在仓库 **Releases 页面** 自动创建/更新 Release（默认 `v1.2.0-tv`，或对应的 `v*` 标签），直接挂载 `tvguardian-android-tv-v1.2.0-release.apk`、`tvguardian-android-tv-v1.2.0-release.aab`、`tvguardian-android-tv-v1.2.0-debug.apk` 与 `SHA256SUMS.txt` 供一键下载。
+2. 同步在 GitHub Actions 运行记录中归档 **`tvguardian-android-tv-release`** 与 **`tvguardian-android-tv-debug`** 制品。
 
 如需 CI 使用您的正式生产密钥签名，只需在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中配置以下 4 个 Secret：
 
