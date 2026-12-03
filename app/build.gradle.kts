@@ -4,6 +4,13 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val releaseKeystorePath: String? = System.getenv("TVGUARDIAN_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+val releaseKeystorePassword: String? = System.getenv("TVGUARDIAN_KEYSTORE_PASSWORD")
+val releaseKeyAlias: String? = System.getenv("TVGUARDIAN_KEY_ALIAS")
+val releaseKeyPassword: String? = System.getenv("TVGUARDIAN_KEY_PASSWORD")
+val useDebugSignForRelease: Boolean =
+    System.getenv("TVGUARDIAN_USE_DEBUG_SIGNING_FOR_RELEASE")?.equals("true", ignoreCase = true) == true
+
 android {
     namespace = "com.tvguardian.antiaddiction"
     compileSdk = 35
@@ -30,13 +37,43 @@ android {
         }
     }
 
+    signingConfigs {
+        if (releaseKeystorePath != null &&
+            file(releaseKeystorePath).exists() &&
+            !releaseKeystorePassword.isNullOrBlank() &&
+            !releaseKeyAlias.isNullOrBlank() &&
+            !releaseKeyPassword.isNullOrBlank()
+        ) {
+            create("release") {
+                storeFile = file(releaseKeystorePath)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = when {
+                signingConfigs.findByName("release") != null -> signingConfigs.getByName("release")
+                useDebugSignForRelease -> signingConfigs.getByName("debug")
+                else -> null
+            }
         }
     }
 

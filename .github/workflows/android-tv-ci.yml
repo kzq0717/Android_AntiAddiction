@@ -57,7 +57,7 @@ jobs:
         run: python3 scripts/verify_tv_manifest.py app/src/main/AndroidManifest.xml
 
   android-tv-build-and-abi-gate:
-    name: Android TV Build, Unit Tests, Lint & 16KB Alignment
+    name: Android TV Debug & Release Build, Unit Tests, Lint & 16KB Alignment
     runs-on: ubuntu-latest
     needs: [native-cpp20-tests, content-pipeline-gate, tv-manifest-policy-gate]
     steps:
@@ -80,23 +80,77 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
+      - name: Prepare Release Signing Keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          KEYSTORE_FILE="${RUNNER_TEMP}/tvguardian-release.jks"
+          if [[ -n "${ANDROID_KEYSTORE_BASE64}" ]]; then
+            echo "Using production release keystore from GitHub Secrets."
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "${KEYSTORE_FILE}"
+            echo "TVGUARDIAN_KEYSTORE_PATH=${KEYSTORE_FILE}" >> "$GITHUB_ENV"
+            echo "TVGUARDIAN_KEYSTORE_PASSWORD=${ANDROID_KEYSTORE_PASSWORD}" >> "$GITHUB_ENV"
+            echo "TVGUARDIAN_KEY_ALIAS=${ANDROID_KEY_ALIAS}" >> "$GITHUB_ENV"
+            echo "TVGUARDIAN_KEY_PASSWORD=${ANDROID_KEY_PASSWORD}" >> "$GITHUB_ENV"
+          else
+            echo "No production keystore secret configured; generating ephemeral CI release keystore for signed APK/AAB verification."
+            CI_PASS="tvguardian-ci-ephemeral-2026"
+            keytool -genkeypair -v \
+              -keystore "${KEYSTORE_FILE}" \
+              -storetype PKCS12 \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 365 \
+              -alias "tvguardian-ci" \
+              -storepass "${CI_PASS}" \
+              -keypass "${CI_PASS}" \
+              -dname "CN=TV Guardian CI, OU=Engineering, O=TvGuardian, L=Beijing, ST=Beijing, C=CN"
+            echo "TVGUARDIAN_KEYSTORE_PATH=${KEYSTORE_FILE}" >> "$GITHUB_ENV"
+            echo "TVGUARDIAN_KEYSTORE_PASSWORD=${CI_PASS}" >> "$GITHUB_ENV"
+            echo "TVGUARDIAN_KEY_ALIAS=tvguardian-ci" >> "$GITHUB_ENV"
+            echo "TVGUARDIAN_KEY_PASSWORD=${CI_PASS}" >> "$GITHUB_ENV"
+          fi
+
       - name: Run Kotlin Unit Tests
-        run: gradle testDebugUnitTest --stacktrace
+        run: gradle testDebugUnitTest testReleaseUnitTest --stacktrace
 
       - name: Run Android Lint (TV Checks)
         run: gradle lintDebug --stacktrace
 
-      - name: Assemble Debug APK (arm64-v8a + x86_64 C++20 NDK)
-        run: gradle assembleDebug --stacktrace
+      - name: Assemble Debug & Release APK + Release AAB
+        run: gradle assembleDebug assembleRelease bundleRelease --stacktrace
 
-      - name: Verify arm64-v8a ABI & 16 KB ELF Page Alignment
+      - name: Verify arm64-v8a ABI & 16 KB ELF Page Alignment (Debug & Release APKs)
         run: |
           chmod +x scripts/verify_16kb_alignment.sh
           ./scripts/verify_16kb_alignment.sh app/build/outputs/apk/debug/app-debug.apk
+          ./scripts/verify_16kb_alignment.sh app/build/outputs/apk/release/app-release.apk
 
-      - name: Upload Android TV Debug APK Artifact
+      - name: Collect Release Artifacts & SHA-256 Checksums
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/tvguardian-android-tv-v1.2.0-release.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/tvguardian-android-tv-v1.2.0-release.aab
+          cp app/build/outputs/apk/debug/app-debug.apk dist/tvguardian-android-tv-v1.2.0-debug.apk
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload Android TV Release Package (APK + AAB + SHA256)
         uses: actions/upload-artifact@v4
         with:
-          name: tvguardian-android-tv-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: tvguardian-android-tv-release
+          path: |
+            dist/tvguardian-android-tv-v1.2.0-release.apk
+            dist/tvguardian-android-tv-v1.2.0-release.aab
+            dist/SHA256SUMS.txt
+          retention-days: 30
+
+      - name: Upload Android TV Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tvguardian-android-tv-debug
+          path: dist/tvguardian-android-tv-v1.2.0-debug.apk
           retention-days: 14
