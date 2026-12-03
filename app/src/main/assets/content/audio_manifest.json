@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "en-1.0.0-prototype",
+  "count": 86,
+  "assets": [
+    {
+      "audio_id": "en_phrase_001",
+      "relative_path": "audio/en/phrase/phrase_001.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1685,
+      "sha256": "e7cd034e7397f8f526992cf99c65098a18408db415f47d516692f96ce887524d",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_002",
+      "relative_path": "audio/en/phrase/phrase_002.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2000,
+      "sha256": "c4ccce7a3eceb22c181fc8f6eea08e9d18ceca2a99c23d6e29b02ca39e8db4c0",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_003",
+      "relative_path": "audio/en/phrase/phrase_003.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1820,
+      "sha256": "b93bb9e76ecfe9743bc5ff4f89df7702a9ddbb2ffc31564b1e97d46b8ac14944",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_004",
+      "relative_path": "audio/en/phrase/phrase_004.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2225,
+      "sha256": "abc38612e358f8f52e7f8294a248a528370f9568ea5936b475180f46b049895a",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_005",
+      "relative_path": "audio/en/phrase/phrase_005.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1865,
+      "sha256": "d7a8847491d35d33a38412dd7025d398ed4f72389d3ed3b93aac3a6b0efff41d",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_006",
+      "relative_path": "audio/en/phrase/phrase_006.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1865,
+      "sha256": "f3e5c58fd961da5b6d8a1aa5118f3873b7aeefef3690f223b0b525df9287073a",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_007",
+      "relative_path": "audio/en/phrase/phrase_007.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1910,
+      "sha256": "4da89e1fbadca992f6897ff4ae25dd6e5c2678c24dad8d4a429bbc95d2db1560",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_008",
+      "relative_path": "audio/en/phrase/phrase_008.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2180,
+      "sha256": "35ed3863a2f4219a07a9c71c3f2095623ca5416cba1b01f52bd5558e71f1fe6e",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_009",
+      "relative_path": "audio/en/phrase/phrase_009.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2045,
+      "sha256": "50519484f4a262b267ef0f189249de30e49de5ad23f4da29f7f67211863c1976",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_010",
+      "relative_path": "audio/en/phrase/phrase_010.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2000,
+      "sha256": "c08ea92486075763dcbdf65322458959725e57306b7620ba912c52850cfff487",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_011",
+      "relative_path": "audio/en/phrase/phrase_011.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2360,
+      "sha256": "c8bad1af1c04e81f51b3294d70fb283b473979237924e60fb3fa8f9daa02f87a",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_012",
+      "relative_path": "audio/en/phrase/phrase_012.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2495,
+      "sha256": "7404b68581cdc5b6302f0d0254343c9fd298d3fc7dbfaf047cf582a830b95e91",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_013",
+      "relative_path": "audio/en/phrase/phrase_013.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2135,
+      "sha256": "29e1529312c388d2c5e8b67825e2897616f0405d0fd1f9559480c08fd95fc97c",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_014",
+      "relative_path": "audio/en/phrase/phrase_014.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2090,
+      "sha256": "a04853ca584c9a6ec3f89a18e60078a72e9378f7a38b9840ddd3032e8fb24522",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_015",
+      "relative_path": "audio/en/phrase/phrase_015.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1775,
+      "sha256": "248cbdbc55b9fbb5326365bd3aa050a68937377984955c380ab9855a95354263",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_016",
+      "relative_path": "audio/en/phrase/phrase_016.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2540,
+      "sha256": "45d2c06561e317f5b4aa6d4b67f237b78811b5d5e07ac1318c760e5a4ff30bfe",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_017",
+      "relative_path": "audio/en/phrase/phrase_017.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2180,
+      "sha256": "1f113999c94ddb1754544abf0b0503113865970c34b27a57e0086bf338ff59b1",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_018",
+      "relative_path": "audio/en/phrase/phrase_018.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1910,
+      "sha256": "d625c9dc59633335e703f830f0259ab07206fe259143bb69c29da29b08a6c435",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_019",
+      "relative_path": "audio/en/phrase/phrase_019.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 2090,
+      "sha256": "bbd33ad1497ad324427575d2626a1d48f76d97d468d5e1415f63f3cc854a4314",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_phrase_020",
+      "relative_path": "audio/en/phrase/phrase_020.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1910,
+      "sha256": "cd5c1ae91bd730d3c79db66f2452efcbb4570a7f564e12ae18705b0fbbbee7c4",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_accept",
+      "relative_path": "audio/en/word/accept.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "e09196a4485a7f23f3bb351fbe4f45cda327def62af4494b94408546e0c80100",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_achieve",
+      "relative_path": "audio/en/word/achieve.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "db83ea75d0685eb0aa115beb4172f2fb7dd2b74f4339468d824197e55652923e",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_animal",
+      "relative_path": "audio/en/word/animal.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "887d694dd001948df78995f4986936bc53761948fc5a133f753fe0eb73ec82e9",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_ant",
+      "relative_path": "audio/en/word/ant.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1235,
+      "sha256": "9716ef99474eb81f49c3db7950fb9b3596342838997e92bd834739a0c281bd93",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_apple",
+      "relative_path": "audio/en/word/apple.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "c387d144b3b7616f47aa1119b5f836560a302ef06569dd05407d4025245d1c71",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_autumn",
+      "relative_path": "audio/en/word/autumn.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "0fb0e184e78d465fd9146debc8325b96a89e60c4134f1977984ccbd057af6733",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_balance",
+      "relative_path": "audio/en/word/balance.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "e13762f2398a1677c655b3c30d142f137f01bdb89d61d65c7d127da62e958601",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_believe",
+      "relative_path": "audio/en/word/believe.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "b2d257c7329ad38c964888eebc583ce7261dfbdc177b9db80c4dfecc97c9d3d5",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_bird",
+      "relative_path": "audio/en/word/bird.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1280,
+      "sha256": "5fb4f37f50f41888ac5cc677de6f6cacb959cba0885cb85c673fd47cf7c8025a",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_book",
+      "relative_path": "audio/en/word/book.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1280,
+      "sha256": "871bb4ec817244352a4a36e3df2c6289bf0ae9fc854a8720c4e2357c129d4928",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_brave",
+      "relative_path": "audio/en/word/brave.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "eb8acf0815de5cc378ff863ee9d163059abdad889c748e3cec69e805039e64b0",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_bridge",
+      "relative_path": "audio/en/word/bridge.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "0d519c34e15b7b68b9715aec97094e857cede7a543c43791b03da3ddcca7be1c",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_bright",
+      "relative_path": "audio/en/word/bright.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "984ea767194842f6f89adf807ef2ad7da713d9506d5eb17452bd4d760caff9b2",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_build",
+      "relative_path": "audio/en/word/build.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "0b2c1d874c6138b03bf654928e50b5449a6112c409db715118b64450ec1baa75",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_careful",
+      "relative_path": "audio/en/word/careful.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "6d9cf7446b153fc88dff85de584a9fae995fc451808c05921e8dd9c6c81d944f",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_carefully",
+      "relative_path": "audio/en/word/carefully.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1505,
+      "sha256": "b99eb6ea061935f88ad2628d07b7fda319393d426c27ed5bb4570ad3b84530d5",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_cat",
+      "relative_path": "audio/en/word/cat.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1235,
+      "sha256": "b59341e86fc7859db81406689e448bee5f659661cf74353f86e97d3c6f694395",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_choose",
+      "relative_path": "audio/en/word/choose.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "ae2fc6e7da8a8ec18f3fc84f23af590552928e9477784b1f11abb7c9848ac248",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_clearly",
+      "relative_path": "audio/en/word/clearly.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "a673e5de7f38748a95e23163417e7d1713543f0bc0c7d757d9ad8bb5bc605053",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_cloud",
+      "relative_path": "audio/en/word/cloud.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "49aac2dbdc170647eb0d93982cc6f00873839481aa48f13650d10e498b879924",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_create",
+      "relative_path": "audio/en/word/create.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "b2665ecfd3e58a880896d25648ea3c11b31619caf2b63f8a65c1b6541aab5697",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_culture",
+      "relative_path": "audio/en/word/culture.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "e0de0fdf8ee274179604c5ff32c7e95bc7e56c3408683d3377fe1bf55fcac654",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_cup",
+      "relative_path": "audio/en/word/cup.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1235,
+      "sha256": "29b8123a2867b7ca679e4cd77b4af3124a87422a59fb37c4f05af4fceedd9cba",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_curious",
+      "relative_path": "audio/en/word/curious.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "b0937f52629e1f0d14c8a18eee87d2424681ab1c178fa8440a1f0b7a71312029",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_decision",
+      "relative_path": "audio/en/word/decision.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1460,
+      "sha256": "00c34d0b1e59e0daed57ee27d73426d24263d95422b9e36e58ac90ce30571991",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_desk",
+      "relative_path": "audio/en/word/desk.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1280,
+      "sha256": "5716c016c4a633bc21289d309ebcd5ce46b116165d44b06d7c511330091d9714",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_discover",
+      "relative_path": "audio/en/word/discover.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1460,
+      "sha256": "0aa860c2626dd75bcbe8304874014354faddac4a801d533b0ccfef002be11223",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_dog",
+      "relative_path": "audio/en/word/dog.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1235,
+      "sha256": "9dc976e8b73f8a27325668c776e59ffedd17f39c3f6b176804c5310524a90f77",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_dream",
+      "relative_path": "audio/en/word/dream.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "f7ab5b38988d0773dc3d1f385c86d1f7cb67a222a710d94beda4da664c1a80ad",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_energy",
+      "relative_path": "audio/en/word/energy.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "1d3311ad99794b3f05fe93424bb64b8631722cceebc8254f13ef3b3347321fc9",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_environment",
+      "relative_path": "audio/en/word/environment.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1595,
+      "sha256": "cf100fd3e91df1cd2aa20f7752d7ec515690522bd09cdad08d959cd79e2e6847",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_explain",
+      "relative_path": "audio/en/word/explain.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "188ef01b711a09748c316e1ec795e10296b06351f2ccb74f34aa32eab4283733",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_flower",
+      "relative_path": "audio/en/word/flower.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "569ad24cbb8788346342a3405b432e25bfea41a193d3246ffb941f11bc3eb96b",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_forest",
+      "relative_path": "audio/en/word/forest.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "54da083cdf18f3877b2aef1ae4f39d2c6a4ee4269f5d83b18ff980604982887a",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_future",
+      "relative_path": "audio/en/word/future.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "e415d85b862e63997f9371ded370f520b227214069068d2b3d4f0d1365b7c4fa",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_garden",
+      "relative_path": "audio/en/word/garden.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "4cdac887b3b1cf4e0443bda7c9235a19604c60c7f6a3977f3df7b580b15f7bfd",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_habit",
+      "relative_path": "audio/en/word/habit.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "7d1382e2f74ffdd18fdc59d11eba0da40f49a95c3bb0771e0afe17b816430da4",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_happy",
+      "relative_path": "audio/en/word/happy.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "e597e30bf4db462ee5c61f59f47078278a2b9696d8f2d8ad84806d2400041bdf",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_history",
+      "relative_path": "audio/en/word/history.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "49d916658af4aa06b2a2e45cc4de2b413710b16e839ccc40870592e35d86fcee",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_island",
+      "relative_path": "audio/en/word/island.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "0c9a3fe90c6c817e6a7058a698a921890e703ea205f3e9d54d159354767a4d72",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_journey",
+      "relative_path": "audio/en/word/journey.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "99945cd00826eea2ebed824713a97b425d02db566854287231be85c4800d5474",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_jump",
+      "relative_path": "audio/en/word/jump.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1280,
+      "sha256": "2ba050c475d8b18987f0fbe0574918dee3a8e8e6c8ce74796348cd7a2bda2546",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_kind",
+      "relative_path": "audio/en/word/kind.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1280,
+      "sha256": "fd1ef254d1343b92b2c235a1fce806631128150e3e48fcbc170e35bff5261f7f",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_knowledge",
+      "relative_path": "audio/en/word/knowledge.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1505,
+      "sha256": "703c8a99c3a3a1f9c6301a75238ec139b7910d3611cb82ca63df7cfac52dff48",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_library",
+      "relative_path": "audio/en/word/library.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "1a82a53fda78852c1032b73f102a67634659a45a1ef71fd646f2f14b15f4adac",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_listen",
+      "relative_path": "audio/en/word/listen.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "5dae30b1912466300ef2389f591546228db08443354dfd1c4d78224455a46403",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_memory",
+      "relative_path": "audio/en/word/memory.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "e0394071d54cee22cd1a39e46174d51ce5d8096f20d2c76da7b50a7cb02761f7",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_mountain",
+      "relative_path": "audio/en/word/mountain.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1460,
+      "sha256": "87c01e14ae482bc88e8d6fe9f22e0b54927cc2b0ed2fababe0d44a7fb6940054",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_ocean",
+      "relative_path": "audio/en/word/ocean.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "5c78a66e10de83ddf570a167c785ca31a4ee3283bbb307ec2d117f69c986260f",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_patient",
+      "relative_path": "audio/en/word/patient.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "b9bf913d4174793aec2d0d1631ffad9b725d4e65968c1426f0c35e1efdd45ac2",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_planet",
+      "relative_path": "audio/en/word/planet.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "7b91b10bd0d28b02aca2c8dfdaf28dbddeb8bffe742ed2f12c18d60a187d7da1",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_protect",
+      "relative_path": "audio/en/word/protect.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "892e8418136a39fc96545a285f99f7449f679dac5bfd24016c3d95bba62ed8c1",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_quickly",
+      "relative_path": "audio/en/word/quickly.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "f075fff70368518507ad5a92a3ca2b9a5ad6579e55d902326493076eb5740136",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_quiet",
+      "relative_path": "audio/en/word/quiet.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "d51fc7dce981371416c6851e7351d6aa25bd2779480f851ae88ef6638061aa3c",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_read",
+      "relative_path": "audio/en/word/read.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1280,
+      "sha256": "523e8172f396962191737994b30f95ad291191dca010c9183968359fee018beb",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_river",
+      "relative_path": "audio/en/word/river.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "0cad1ac6366e1fc857e2ac66c3f951e68d62a7858e5d3caa72a47a422d1256a2",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_run",
+      "relative_path": "audio/en/word/run.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1235,
+      "sha256": "f577d4077d98f8f97f0bb9b569f1c853aec92d7a1e364cae9d3be77029982e38",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_science",
+      "relative_path": "audio/en/word/science.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "99d2755ad7cbe7733a711a14f1c10109ab02b528a75d0ffa96dccb59952f7f13",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_share",
+      "relative_path": "audio/en/word/share.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "9b86c41425a24ca668e8c0866c5df8db62a336a52177cdc8b95266a1c6284b62",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_slowly",
+      "relative_path": "audio/en/word/slowly.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "61a5d0f3ed06ad3f3a72696fff75c6f7601b840d550b957e6b1edba54e88eb0e",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_smile",
+      "relative_path": "audio/en/word/smile.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "749b1d4311022caeb6c1b977027a258885c19c8dcb147de7ab2dd9f1e97d6623",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_star",
+      "relative_path": "audio/en/word/star.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1280,
+      "sha256": "55d7678b6268eb606ea49928366fa8b33621dddc390c1516bd39446a77fd99e6",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_study",
+      "relative_path": "audio/en/word/study.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1325,
+      "sha256": "cfd0ef7cbdf805c2aea36395d2c9dbadd2efea19075342fdd18931e95be2549a",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_sun",
+      "relative_path": "audio/en/word/sun.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1235,
+      "sha256": "bebb9807d94650ebb839f1e9a0a14e54af0648385d92c61c8ae712b21e5d0490",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_teacher",
+      "relative_path": "audio/en/word/teacher.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1415,
+      "sha256": "93981288d74c7a309e3f46d60f71253e8789d7482152db9c68575063d26acbf6",
+      "asset_version": "en-1.0.0-prototype"
+    },
+    {
+      "audio_id": "en_word_window",
+      "relative_path": "audio/en/word/window.mp3",
+      "language": "en",
+      "voice_name": "AvaNeural",
+      "duration_ms": 1370,
+      "sha256": "5747e8fafb69ff4bf6d022201a44757d5b1c252d82c51005b689e33b76034c87",
+      "asset_version": "en-1.0.0-prototype"
+    }
+  ]
+}

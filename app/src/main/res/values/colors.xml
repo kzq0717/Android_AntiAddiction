@@ -1,0 +1,10 @@
+<resources>
+    <color name="tv_canvas">#0F172A</color>
+    <color name="tv_surface">#1E293B</color>
+    <color name="tv_surface_focus">#1D4ED8</color>
+    <color name="tv_border">#334155</color>
+    <color name="tv_border_focus">#93C5FD</color>
+    <color name="tv_text_primary">#F8FAFC</color>
+    <color name="tv_text_muted">#CBD5E1</color>
+    <color name="tv_accent">#38BDF8</color>
+</resources>

@@ -1,0 +1,171 @@
+package com.tvguardian.antiaddiction
+
+import com.tvguardian.antiaddiction.domain.policy.AppPolicy
+import com.tvguardian.antiaddiction.domain.policy.HomeDestination
+import com.tvguardian.antiaddiction.domain.policy.HomeRouter
+import com.tvguardian.antiaddiction.domain.policy.LedgerEntryRecord
+import com.tvguardian.antiaddiction.domain.policy.LedgerEventType
+import com.tvguardian.antiaddiction.domain.policy.TimeAccountCalculator
+import com.tvguardian.antiaddiction.domain.policy.WeekKeyCalculator
+import com.tvguardian.antiaddiction.platform.capability.ControlMode
+import com.tvguardian.antiaddiction.platform.capability.ControlModeResolver
+import com.tvguardian.antiaddiction.platform.input.RemoteKeyDebouncer
+import com.tvguardian.antiaddiction.security.pin.PinManager
+import com.tvguardian.antiaddiction.security.pin.PinVerifyResult
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.time.LocalDate
+
+class CorePoliciesTest {
+
+    @Test
+    fun gradeQuotasAlwaysSumTo30() {
+        for (grade in 1..9) {
+            val quotas = AppPolicy.typeQuotasForGrade(grade)
+            assertEquals(7, quotas.size)
+            assertEquals(30, quotas.sum())
+            if (grade <= 2) {
+                assertEquals(0, quotas[5]) // WORD_CLASS disabled for Grades 1-2
+            }
+        }
+    }
+
+    @Test
+    fun timeAccountEnforcesDailyCapAndNonNegativeBalance() {
+        val day = "2026-12-05"
+        val entries = listOf(
+            LedgerEntryRecord(LedgerEventType.ANSWER_REWARD, 60, day),
+            LedgerEntryRecord(LedgerEventType.ANSWER_REWARD, 60, day),
+            LedgerEntryRecord(LedgerEventType.SATURDAY_REVIEW_PENALTY, -300, day)
+        )
+        assertEquals(0, TimeAccountCalculator.remainingSecondsForDay(entries, day))
+        assertEquals(120, TimeAccountCalculator.rewardedSecondsForDay(entries, day))
+
+        assertEquals(60, TimeAccountCalculator.computeRewardGrant(0))
+        assertEquals(30, TimeAccountCalculator.computeRewardGrant(3570))
+        assertEquals(0, TimeAccountCalculator.computeRewardGrant(3600))
+
+        assertEquals(300, TimeAccountCalculator.computeSaturdayPenalty(false, 500))
+        assertEquals(120, TimeAccountCalculator.computeSaturdayPenalty(false, 120))
+        assertEquals(0, TimeAccountCalculator.computeSaturdayPenalty(true, 500))
+    }
+
+    @Test
+    fun saturdayReviewGateTriggersOnSaturdayAndMissedSunday() {
+        val saturday = LocalDate.of(2026, 12, 5)
+        val sunday = LocalDate.of(2026, 12, 6)
+        val monday = LocalDate.of(2026, 12, 7)
+        val week = WeekKeyCalculator.weekKey(saturday)
+
+        assertTrue(WeekKeyCalculator.isSaturdayReviewRequired(saturday, 3, null))
+        assertTrue(WeekKeyCalculator.isSaturdayReviewRequired(sunday, 3, null))
+        assertFalse(WeekKeyCalculator.isSaturdayReviewRequired(saturday, 3, week))
+        assertFalse(WeekKeyCalculator.isSaturdayReviewRequired(saturday, 0, null))
+        assertFalse(WeekKeyCalculator.isSaturdayReviewRequired(monday, 3, null))
+    }
+
+    @Test
+    fun homeRouterPrioritizesSuperModeAndSaturdayGate() {
+        assertEquals(
+            HomeDestination.WATCH_HOME,
+            HomeRouter.resolve(
+                superModeActive = true,
+                saturdayReviewRequired = true,
+                mistakeCount = 5,
+                remainingWatchSeconds = 0,
+                fromHomeIntent = true
+            )
+        )
+        assertEquals(
+            HomeDestination.SATURDAY_REVIEW_GATE,
+            HomeRouter.resolve(
+                superModeActive = false,
+                saturdayReviewRequired = true,
+                mistakeCount = 2,
+                remainingWatchSeconds = 600,
+                fromHomeIntent = true
+            )
+        )
+        assertEquals(
+            HomeDestination.NO_WATCH_TIME,
+            HomeRouter.resolve(
+                superModeActive = false,
+                saturdayReviewRequired = false,
+                mistakeCount = 0,
+                remainingWatchSeconds = 0,
+                fromHomeIntent = true
+            )
+        )
+    }
+
+    @Test
+    fun controlModeResolverNeverFakesManagedKiosk() {
+        val (unverifiedKiosk, _) = ControlModeResolver.resolve(
+            apiLevel = 34,
+            isTv = true,
+            isDefaultHome = true,
+            canScheduleExactAlarms = true,
+            isDeviceOwner = true,
+            lockTaskPermitted = true,
+            kioskVerifiedOnDevice = false
+        )
+        assertEquals(ControlMode.SOFT_HOME, unverifiedKiosk)
+
+        val (verifiedKiosk, _) = ControlModeResolver.resolve(
+            apiLevel = 34,
+            isTv = true,
+            isDefaultHome = true,
+            canScheduleExactAlarms = true,
+            isDeviceOwner = true,
+            lockTaskPermitted = true,
+            kioskVerifiedOnDevice = true
+        )
+        assertEquals(ControlMode.MANAGED_KIOSK, verifiedKiosk)
+
+        val (unsupported, _) = ControlModeResolver.resolve(
+            apiLevel = 24,
+            isTv = true,
+            isDefaultHome = true,
+            canScheduleExactAlarms = true,
+            isDeviceOwner = false,
+            lockTaskPermitted = false,
+            kioskVerifiedOnDevice = false
+        )
+        assertEquals(ControlMode.UNSUPPORTED, unsupported)
+    }
+
+    @Test
+    fun remoteDebouncerIsolatesKeysAndBlocksConfirmRepeats() {
+        val debouncer = RemoteKeyDebouncer()
+        assertTrue(debouncer.shouldAccept(23, 0, isDirectional = false, nowElapsedMs = 1000))
+        // Reject confirm repeat and within 260ms
+        assertFalse(debouncer.shouldAccept(23, 1, isDirectional = false, nowElapsedMs = 1500))
+        assertFalse(debouncer.shouldAccept(23, 0, isDirectional = false, nowElapsedMs = 1200))
+        // Different key (DPAD_RIGHT=22) is NOT blocked by confirm key timestamp
+        assertTrue(debouncer.shouldAccept(22, 0, isDirectional = true, nowElapsedMs = 1050))
+        assertTrue(debouncer.shouldAccept(23, 0, isDirectional = false, nowElapsedMs = 1260))
+    }
+
+    @Test
+    fun pinManagerHashesWithSaltAndEscalatesLockout() {
+        val pm = PinManager()
+        val hash = pm.createPinHash("123456")
+        assertTrue(
+            pm.verifyPin("123456", hash, 0, 0L, 1000L) is PinVerifyResult.Success
+        )
+        val fail1 = pm.verifyPin("000000", hash, 0, 0L, 1000L) as PinVerifyResult.Failed
+        assertEquals(1, fail1.failedAttempts)
+        assertEquals(1_000L, fail1.nextLockoutMs)
+
+        val locked = pm.verifyPin("123456", hash, 1, 2000L, 1500L)
+        assertTrue(locked is PinVerifyResult.LockedOut)
+
+        assertEquals(30_000L, pm.computeLockoutMs(10))
+        pm.activateSuperMode(1000L)
+        assertTrue(pm.isSuperModeActive())
+        pm.clearSuperMode()
+        assertFalse(pm.isSuperModeActive())
+    }
+}

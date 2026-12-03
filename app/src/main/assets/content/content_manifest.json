@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "en-1.0.0-prototype",
+  "subject": "ENGLISH",
+  "gradeRange": [
+    1,
+    9
+  ],
+  "questionCount": 416,
+  "targetFullBankCount": 10600,
+  "audioCount": 86,
+  "databaseFile": "content.db",
+  "databaseSha256": "4c9bcfe4a2a1c441146b4cdf39cb07889003b1bee653a917559e9899532d8b5c",
+  "audioManifestSha256": "2d0b59eae1d04e059c091340773fcd9bbc6b39d35ce14033e9eace073b49ae12",
+  "createdAt": "2026-12-03T03:51:26Z"
+}

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">TV Guardian 防沉迷</string>
+    <string name="header_status_fmt">TV Guardian · 模式:%1$s · 今日可用:%2$s · 错题:%3$d</string>
+    <string name="btn_start_quiz">开始 / 恢复 30 题答题</string>
+    <string name="btn_open_apps">打开电视应用列表</string>
+    <string name="btn_grade_default">当前年级：7 年级</string>
+    <string name="grade_button_fmt">切换年级：%1$d 年级</string>
+    <string name="btn_replay_audio">重听题干语音</string>
+    <string name="btn_back_home">返回首页</string>
+    <string name="watch_expired_title">电视观看时间已到期</string>
+    <string name="watch_expired_body">本次可用观看时长已耗尽，请返回 TV Guardian 答题获取新的观看时间。</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.TvGuardian" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/tv_canvas</item>
+        <item name="android:colorPrimary">@color/tv_accent</item>
+    </style>
+</resources>
