@@ -4,6 +4,7 @@ import android.app.Application
 import com.tvguardian.antiaddiction.data.content.ContentDatabaseRepository
 import com.tvguardian.antiaddiction.data.local.UserDatabase
 import com.tvguardian.antiaddiction.platform.capability.AndroidDeviceCapabilityService
+import com.tvguardian.antiaddiction.security.license.LicenseManager
 import com.tvguardian.antiaddiction.security.pin.PinManager
 
 class TvGuardianApp : Application() {
@@ -15,6 +16,8 @@ class TvGuardianApp : Application() {
         private set
     lateinit var pinManager: PinManager
         private set
+    lateinit var licenseManager: LicenseManager
+        private set
 
     override fun onCreate() {
         super.onCreate()
@@ -22,5 +25,6 @@ class TvGuardianApp : Application() {
         contentRepository = ContentDatabaseRepository(this)
         capabilityService = AndroidDeviceCapabilityService(this)
         pinManager = PinManager()
+        licenseManager = LicenseManager(this)
     }
 }

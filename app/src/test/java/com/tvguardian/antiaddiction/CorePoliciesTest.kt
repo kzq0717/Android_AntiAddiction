@@ -10,6 +10,9 @@ import com.tvguardian.antiaddiction.domain.policy.WeekKeyCalculator
 import com.tvguardian.antiaddiction.platform.capability.ControlMode
 import com.tvguardian.antiaddiction.platform.capability.ControlModeResolver
 import com.tvguardian.antiaddiction.platform.input.RemoteKeyDebouncer
+import com.tvguardian.antiaddiction.security.license.HardwareDeviceIdProvider
+import com.tvguardian.antiaddiction.security.license.LicenseStatus
+import com.tvguardian.antiaddiction.security.license.LicenseValidityEvaluator
 import com.tvguardian.antiaddiction.security.pin.PinManager
 import com.tvguardian.antiaddiction.security.pin.PinVerifyResult
 import org.junit.Assert.assertEquals
@@ -174,5 +177,51 @@ class CorePoliciesTest {
         assertTrue(pm.isSuperModeActive())
         pm.clearSuperMode()
         assertFalse(pm.isSuperModeActive())
+    }
+
+    @Test
+    fun hardwareDeviceCodeFormatsDeterministically() {
+        val digest = ByteArray(32) { idx -> (idx * 7 + 3).toByte() }
+        val code1 = HardwareDeviceIdProvider.formatFromDigest(digest)
+        val code2 = HardwareDeviceIdProvider.formatFromDigest(digest)
+        assertEquals(code1, code2)
+        assertTrue(Regex("^TVG-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$").matches(code1))
+    }
+
+    @Test
+    fun licenseValidityEvaluatorEnforcesExpiryAndClockRollback() {
+        val serverNow = 1_765_000_000_000L
+        val active = LicenseValidityEvaluator.evaluateCached(
+            status = "ACTIVE",
+            expiresAtEpochMs = serverNow + 86_400_000L,
+            serverTimeAtCheckMs = serverNow,
+            lastCheckedElapsedMs = 10_000L,
+            nowEpochMs = serverNow + 60_000L,
+            nowElapsedMs = 70_000L
+        )
+        assertTrue(active.authorized)
+        assertEquals(LicenseStatus.ACTIVE, active.status)
+
+        val expired = LicenseValidityEvaluator.evaluateCached(
+            status = "ACTIVE",
+            expiresAtEpochMs = serverNow + 30_000L,
+            serverTimeAtCheckMs = serverNow,
+            lastCheckedElapsedMs = 10_000L,
+            nowEpochMs = serverNow + 60_000L,
+            nowElapsedMs = 70_000L
+        )
+        assertFalse(expired.authorized)
+        assertEquals(LicenseStatus.EXPIRED, expired.status)
+
+        val rolledBack = LicenseValidityEvaluator.evaluateCached(
+            status = "ACTIVE",
+            expiresAtEpochMs = serverNow + 86_400_000L,
+            serverTimeAtCheckMs = serverNow,
+            lastCheckedElapsedMs = 10_000L,
+            nowEpochMs = serverNow - 3_600_000L,
+            nowElapsedMs = 20_000L
+        )
+        assertFalse(rolledBack.authorized)
+        assertEquals(LicenseStatus.OFFLINE_REQUIRED, rolledBack.status)
     }
 }

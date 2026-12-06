@@ -126,6 +126,8 @@ jobs:
         run: gradle lintDebug --stacktrace
 
       - name: Assemble Debug & Release APK + Release AAB
+        env:
+          TVGUARDIAN_LICENSE_API_URL: ${{ vars.TVGUARDIAN_LICENSE_API_URL }}
         run: gradle assembleDebug assembleRelease bundleRelease --stacktrace
 
       - name: Verify arm64-v8a ABI & 16 KB ELF Page Alignment (Debug & Release APKs)
@@ -137,9 +139,9 @@ jobs:
       - name: Collect Release Artifacts & SHA-256 Checksums
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/tvguardian-android-tv-v1.2.1-release.apk
-          cp app/build/outputs/bundle/release/app-release.aab dist/tvguardian-android-tv-v1.2.1-release.aab
-          cp app/build/outputs/apk/debug/app-debug.apk dist/tvguardian-android-tv-v1.2.1-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/tvguardian-android-tv-v1.3.0-release.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/tvguardian-android-tv-v1.3.0-release.aab
+          cp app/build/outputs/apk/debug/app-debug.apk dist/tvguardian-android-tv-v1.3.0-debug.apk
           (cd dist && sha256sum * > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
@@ -148,8 +150,8 @@ jobs:
         with:
           name: tvguardian-android-tv-release
           path: |
-            dist/tvguardian-android-tv-v1.2.1-release.apk
-            dist/tvguardian-android-tv-v1.2.1-release.aab
+            dist/tvguardian-android-tv-v1.3.0-release.apk
+            dist/tvguardian-android-tv-v1.3.0-release.aab
             dist/SHA256SUMS.txt
           retention-days: 30
 
@@ -157,7 +159,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tvguardian-android-tv-debug
-          path: dist/tvguardian-android-tv-v1.2.1-debug.apk
+          path: dist/tvguardian-android-tv-v1.3.0-debug.apk
           retention-days: 14
 
       - name: Publish GitHub Release
@@ -169,7 +171,7 @@ jobs:
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             TAG_NAME="${GITHUB_REF_NAME}"
           else
-            TAG_NAME="v1.2.1-tv"
+            TAG_NAME="v1.3.0-tv"
           fi
 
           if [[ "${TVGUARDIAN_SIGNING_MODE:-ci-ephemeral}" == "production" ]]; then
@@ -183,24 +185,24 @@ jobs:
 
           基于 \`${GITHUB_REF_NAME}\`（\`${GITHUB_SHA:0:8}\`）自动构建并通过全部 4 阶段 Android TV 兼容性门禁。
 
-          ### 国产电视兼容性增强（修复海尔等电视「解析安装包出现问题」）
-          - 最低兼容系统由 Android 8.0 (API 26) 降至 **Android 5.0 (API 21)**，覆盖海尔/海信/创维/小米/TCL 等中老款智能电视。
-          - 新增 **32 位 \`armeabi-v7a\`** 原生库支持（同时保留 64 位 \`arm64-v8a\` 与 \`x86_64\`，64 位满足 16 KB ELF 页对齐）。
-          - 应用图标与 TV Banner 替换为真实 PNG 位图资源（修复 Android 5.x–7.x 解析 \`<vector>\` 图标失败问题）。
-          - 补充标准 \`LAUNCHER\` 入口分类，确保国产电视桌面可正常展示应用图标，并启用 APK V1 + V2 + V3 全版本签名。
+          ### V1.3 新增：基于设备硬件编码的启动鉴权与到期核验
+          - 初次打开自动采集设备硬件编码（Widevine Device ID + ANDROID_ID + 硬件指纹 SHA-256）生成只读唯一码 \`TVG-XXXX-XXXX-XXXX\`，展示于「申请授权使用」按钮正上方，**不可编辑更改**。
+          - 点击「申请授权使用」将设备唯一码发送至自建授权服务端，审批通过后将设备 ID 与授权到期时间写入数据库；此后每次打开自动核验是否到期，并内置单调时钟防时间回拨校验。
+          - 完整保留 **Android 5.0+ (API 21)** 与 **32 位 \`armeabi-v7a\` + 64 位 \`arm64-v8a\`（16 KB 页对齐）** 国产电视全架构兼容（海尔/小米/海信/TCL/创维等 U 盘与无线推送均可安装）。
 
           ### 附件说明
-          - \`tvguardian-android-tv-v1.2.1-release.apk\`：全架构兼容版 Release 安装包（推荐 U 盘直接安装）。
-          - \`tvguardian-android-tv-v1.2.1-release.aab\`：Android App Bundle 分发包。
-          - \`tvguardian-android-tv-v1.2.1-debug.apk\`：调试安装包。
+          - \`tvguardian-android-tv-v1.3.0-release.apk\`：全架构兼容版 Release 安装包（推荐 U 盘或手机无线推送安装）。
+          - \`tvguardian-android-tv-v1.3.0-release.aab\`：Android App Bundle 分发包。
+          - \`tvguardian-android-tv-v1.3.0-debug.apk\`：调试安装包。
           - \`SHA256SUMS.txt\`：安装包 SHA-256 校验值。
 
-          ### 签名说明
+          ### 签名与服务端配置说明
           ${SIGNING_NOTE}
+          如需将客户端指向自有授权服务域名，请在仓库 Settings → Variables 配置 \`TVGUARDIAN_LICENSE_API_URL\` 后重新运行构建。
 
           ### 安装方式
-          - **U 盘安装**：将 \`tvguardian-android-tv-v1.2.1-release.apk\` 复制到 FAT32 格式 U 盘根目录，插入电视 USB 口安装。
-          - **ADB 安装**：\`adb connect <电视IP>:5555 && adb install -r tvguardian-android-tv-v1.2.1-release.apk\`
+          - **U 盘安装**：将 \`tvguardian-android-tv-v1.3.0-release.apk\` 复制到 FAT32 格式 U 盘根目录，插入电视 USB 口安装。
+          - **ADB 安装**：\`adb connect <电视IP>:5555 && adb install -r tvguardian-android-tv-v1.3.0-release.apk\`
 
           ### SHA-256 Checksums
           \`\`\`text
@@ -209,9 +211,9 @@ jobs:
           EOF
 
           ASSETS=(
-            "dist/tvguardian-android-tv-v1.2.1-release.apk"
-            "dist/tvguardian-android-tv-v1.2.1-release.aab"
-            "dist/tvguardian-android-tv-v1.2.1-debug.apk"
+            "dist/tvguardian-android-tv-v1.3.0-release.apk"
+            "dist/tvguardian-android-tv-v1.3.0-release.aab"
+            "dist/tvguardian-android-tv-v1.3.0-debug.apk"
             "dist/SHA256SUMS.txt"
           )
 

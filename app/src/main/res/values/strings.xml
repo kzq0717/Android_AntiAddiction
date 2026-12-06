@@ -9,4 +9,11 @@
     <string name="btn_back_home">返回首页</string>
     <string name="watch_expired_title">电视观看时间已到期</string>
     <string name="watch_expired_body">本次可用观看时长已耗尽，请返回 TV Guardian 答题获取新的观看时间。</string>
+    <string name="license_gate_title">设备硬件授权验证</string>
+    <string name="license_gate_subtitle">系统已基于本机硬件编码生成唯一识别码（不可编辑更改）。请按遥控器确认键提交授权申请，授权端审批通过后即可使用，每次打开自动核验到期时间。</string>
+    <string name="license_code_label">设备硬件唯一编码（只读 · 不可修改）</string>
+    <string name="license_code_placeholder">TVG-XXXX-XXXX-XXXX</string>
+    <string name="btn_request_license">申请授权使用</string>
+    <string name="btn_refresh_license">刷新授权状态</string>
+    <string name="license_checking">正在连接授权端核验本机授权有效期...</string>
 </resources>

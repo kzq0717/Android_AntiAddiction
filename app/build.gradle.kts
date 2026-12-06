@@ -10,19 +10,27 @@ val releaseKeyAlias: String? = System.getenv("TVGUARDIAN_KEY_ALIAS")
 val releaseKeyPassword: String? = System.getenv("TVGUARDIAN_KEY_PASSWORD")
 val useDebugSignForRelease: Boolean =
     System.getenv("TVGUARDIAN_USE_DEBUG_SIGNING_FOR_RELEASE")?.equals("true", ignoreCase = true) == true
+val licenseServerBaseUrl: String =
+    System.getenv("TVGUARDIAN_LICENSE_API_URL")?.trim()?.trimEnd('/')?.takeIf { it.isNotBlank() }
+        ?: "https://license.tvguardian.example"
 
 android {
     namespace = "com.tvguardian.antiaddiction"
     compileSdk = 35
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.tvguardian.antiaddiction"
         minSdk = 21
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.2.1"
+        versionCode = 3
+        versionName = "1.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "LICENSE_SERVER_BASE_URL", "\"$licenseServerBaseUrl\"")
 
         ndk {
             // Support both 32-bit domestic smart TVs (Haier/Xiaomi/Hisense/TCL) and 64-bit Android TV / Google TV.

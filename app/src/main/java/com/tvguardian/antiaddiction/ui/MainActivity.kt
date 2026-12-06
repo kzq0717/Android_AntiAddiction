@@ -39,6 +39,7 @@ import com.tvguardian.antiaddiction.platform.input.RemoteKeyDebouncer
 import com.tvguardian.antiaddiction.platform.kiosk.KioskPolicyController
 import com.tvguardian.antiaddiction.platform.packagecatalog.TvAppCatalog
 import com.tvguardian.antiaddiction.platform.packagecatalog.TvAppInfo
+import com.tvguardian.antiaddiction.security.license.LicenseCheckOutcome
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -58,6 +59,11 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tvStatusHeader: TextView
     private lateinit var tvModeSummary: TextView
+    private lateinit var panelLicenseGate: LinearLayout
+    private lateinit var tvLicenseDeviceCode: TextView
+    private lateinit var tvLicenseStatusMsg: TextView
+    private lateinit var btnRequestLicense: Button
+    private lateinit var btnRefreshLicense: Button
     private lateinit var panelHome: LinearLayout
     private lateinit var panelQuiz: LinearLayout
     private lateinit var panelApps: LinearLayout
@@ -88,6 +94,8 @@ class MainActivity : AppCompatActivity() {
     private var answerLocked: Boolean = false
     private var lastTickSecond: Int = -1
     private var timerJob: Job? = null
+    private var licenseAuthorized: Boolean = false
+    private var licenseExpiryLabel: String = "未核验"
 
     private val screenEventReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -129,7 +137,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        refreshHomeState()
+        verifyLicenseAndRefresh()
     }
 
     override fun onDestroy() {
@@ -167,6 +175,11 @@ class MainActivity : AppCompatActivity() {
     private fun bindViews() {
         tvStatusHeader = findViewById(R.id.tv_status_header)
         tvModeSummary = findViewById(R.id.tv_mode_summary)
+        panelLicenseGate = findViewById(R.id.panel_license_gate)
+        tvLicenseDeviceCode = findViewById(R.id.tv_license_device_code)
+        tvLicenseStatusMsg = findViewById(R.id.tv_license_status_msg)
+        btnRequestLicense = findViewById(R.id.btn_request_license)
+        btnRefreshLicense = findViewById(R.id.btn_refresh_license)
         panelHome = findViewById(R.id.panel_home)
         panelQuiz = findViewById(R.id.panel_quiz)
         panelApps = findViewById(R.id.panel_apps)
@@ -194,6 +207,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun wireActions() {
+        btnRequestLicense.setOnClickListener { submitLicenseRequest() }
+        btnRefreshLicense.setOnClickListener { verifyLicenseAndRefresh() }
         btnGradeCycle.setOnClickListener {
             selectedGrade = if (selectedGrade >= 9) 1 else selectedGrade + 1
             btnGradeCycle.text = getString(R.string.grade_button_fmt, selectedGrade)
@@ -212,13 +227,62 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun bootstrap() {
+        tvLicenseDeviceCode.text = app.licenseManager.deviceCode
+        showPanel(panelLicenseGate)
+        btnRequestLicense.requestFocus()
+
         lifecycleScope.launch {
             val contentStatus = withContext(Dispatchers.IO) {
                 app.contentRepository.installAndVerify()
             }
             tvModeSummary.text = contentStatus.message
             btnGradeCycle.text = getString(R.string.grade_button_fmt, selectedGrade)
+            verifyLicenseAndRefresh()
+        }
+    }
+
+    private fun verifyLicenseAndRefresh() {
+        tvLicenseDeviceCode.text = app.licenseManager.deviceCode
+        btnRequestLicense.isEnabled = false
+        btnRefreshLicense.isEnabled = false
+        lifecycleScope.launch {
+            val outcome: LicenseCheckOutcome = withContext(Dispatchers.IO) {
+                app.licenseManager.checkAuthorizationOnStartup()
+            }
+            btnRequestLicense.isEnabled = true
+            btnRefreshLicense.isEnabled = true
+            applyLicenseOutcome(outcome)
+        }
+    }
+
+    private fun submitLicenseRequest() {
+        btnRequestLicense.isEnabled = false
+        btnRefreshLicense.isEnabled = false
+        tvLicenseStatusMsg.text = "正在向授权端发送本机硬件唯一码，请稍候..."
+        lifecycleScope.launch {
+            val outcome: LicenseCheckOutcome = withContext(Dispatchers.IO) {
+                app.licenseManager.requestAuthorization()
+            }
+            btnRequestLicense.isEnabled = true
+            btnRefreshLicense.isEnabled = true
+            applyLicenseOutcome(outcome)
+        }
+    }
+
+    private fun applyLicenseOutcome(outcome: LicenseCheckOutcome) {
+        licenseAuthorized = outcome.authorized
+        licenseExpiryLabel = app.licenseManager.formatExpiry(outcome.expiresAtEpochMs)
+        tvLicenseStatusMsg.text = outcome.message
+        if (outcome.authorized) {
+            if (panelLicenseGate.visibility == View.VISIBLE) {
+                showPanel(panelHome)
+                btnStartQuiz.requestFocus()
+            }
             refreshHomeState()
+        } else {
+            timerJob?.cancel()
+            showPanel(panelLicenseGate)
+            btnRequestLicense.requestFocus()
         }
     }
 
@@ -274,8 +338,8 @@ class MainActivity : AppCompatActivity() {
                 mistakeCount
             )
             tvHomeDetails.text = buildString {
-                append("设备: ${snapshot.manufacturer} ${snapshot.model} (API ${snapshot.apiLevel})\n")
-                append("运行模式: ${snapshot.controlMode.name} · 默认HOME=${snapshot.isDefaultHome} · 精确闹钟=${snapshot.canScheduleExactAlarms}\n")
+                append("设备: ${snapshot.manufacturer} ${snapshot.model} (API ${snapshot.apiLevel}) · 设备码: ${app.licenseManager.deviceCode}\n")
+                append("授权有效期: $licenseExpiryLabel · 运行模式: ${snapshot.controlMode.name} · 默认HOME=${snapshot.isDefaultHome}\n")
                 append("当前路由: ${dest.name} · Native核心=${if (NativeQuizBridge.isAvailable()) "C++20 OK" else "Unavailable"}")
                 if (snapshot.warnings.isNotEmpty()) {
                     append("\n提示: ${snapshot.warnings.first()}")
@@ -570,6 +634,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showPanel(target: View) {
+        panelLicenseGate.visibility = if (target == panelLicenseGate) View.VISIBLE else View.GONE
         panelHome.visibility = if (target == panelHome) View.VISIBLE else View.GONE
         panelQuiz.visibility = if (target == panelQuiz) View.VISIBLE else View.GONE
         panelApps.visibility = if (target == panelApps) View.VISIBLE else View.GONE

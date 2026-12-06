@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 Automated Android TV Manifest & Policy Compatibility Gate.
-Enforces V1.2 Android TV requirements:
+Enforces V1.3 Android TV requirements:
 1. LEANBACK_LAUNCHER and HOME+DEFAULT intent-filters present.
 2. android.hardware.touchscreen required="false" and android.software.leanback required="false".
 3. Landscape screenOrientation & tv_banner configured.
 4. <queries><intent> declares ACTION_MAIN without <category> children.
-5. Offline & safety compliance: NO INTERNET, NO QUERY_ALL_PACKAGES, NO USE_EXACT_ALARM, NO WRITE_SETTINGS.
+5. Safety compliance: minimal INTERNET for V1.3 device license verification, NO QUERY_ALL_PACKAGES, NO USE_EXACT_ALARM, NO WRITE_SETTINGS.
 """
 
 from __future__ import annotations
@@ -36,22 +36,22 @@ def check_manifest(manifest_path: Path) -> None:
     if features.get("android.software.leanback") != "false":
         errors.append('Missing <uses-feature android:name="android.software.leanback" android:required="false" />')
 
-    # 2. Check forbidden permissions (offline-first & platform safety)
+    # 2. Check forbidden permissions (platform safety)
     permissions = {
         el.attrib.get(f"{ANDROID_NS}name")
         for el in root.findall("uses-permission")
     }
     forbidden = {
-        "android.permission.INTERNET": "V1.2 must remain 100% offline (no INTERNET permission)",
         "android.permission.QUERY_ALL_PACKAGES": "Use minimal <queries> instead of QUERY_ALL_PACKAGES",
         "android.permission.USE_EXACT_ALARM": "Do not bypass SCHEDULE_EXACT_ALARM special access via USE_EXACT_ALARM",
-        "android.permission.WRITE_SETTINGS": "V1.2 disables brightness=0 / SCREEN_OFF_TIMEOUT mutation by default",
+        "android.permission.WRITE_SETTINGS": "V1.3 disables brightness=0 / SCREEN_OFF_TIMEOUT mutation by default",
     }
     for perm, reason in forbidden.items():
         if perm in permissions:
             errors.append(f"Forbidden permission {perm}: {reason}")
 
     required_perms = [
+        "android.permission.INTERNET",
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.RECEIVE_BOOT_COMPLETED",
     ]

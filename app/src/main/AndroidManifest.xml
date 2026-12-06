@@ -9,7 +9,10 @@
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
-    <!-- Offline-first V1.2: NO INTERNET permission, NO QUERY_ALL_PACKAGES, NO USE_EXACT_ALARM, NO WRITE_SETTINGS -->
+    <!-- V1.3: Offline quiz core + minimal INTERNET access strictly for device hardware license verification. -->
+    <!-- Still forbidden: NO QUERY_ALL_PACKAGES, NO USE_EXACT_ALARM, NO WRITE_SETTINGS -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
