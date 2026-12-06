@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 
 data class TvAppInfo(
     val packageName: String,
@@ -29,9 +30,10 @@ class TvAppCatalog(private val context: Context) {
     fun queryLaunchableApps(whitelist: Set<String>? = null): List<TvAppInfo> {
         val pm = context.packageManager
         val discovered = LinkedHashMap<String, TvAppInfo>()
+        val queryFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PackageManager.MATCH_ALL else 0
 
         val leanbackIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-        for (ri in pm.queryIntentActivities(leanbackIntent, PackageManager.MATCH_ALL)) {
+        for (ri in pm.queryIntentActivities(leanbackIntent, queryFlags)) {
             val pkg = ri.activityInfo.packageName
             if (pkg == context.packageName || pkg in blockedSystemPackages) continue
             if (whitelist != null && pkg !in whitelist) continue
@@ -42,13 +44,29 @@ class TvAppCatalog(private val context: Context) {
                 isLeanbackNative = true
             )
         }
+
+        // Domestic smart TVs (Haier/Xiaomi/Hisense/TCL) often package TV video apps under standard LAUNCHER.
+        val launcherIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        for (ri in pm.queryIntentActivities(launcherIntent, queryFlags)) {
+            val pkg = ri.activityInfo.packageName
+            if (pkg == context.packageName || pkg in blockedSystemPackages || pkg in discovered) continue
+            if (whitelist != null && pkg !in whitelist) continue
+            discovered[pkg] = TvAppInfo(
+                packageName = pkg,
+                activityName = ri.activityInfo.name,
+                label = ri.loadLabel(pm)?.toString().orEmpty().ifBlank { pkg },
+                isLeanbackNative = false
+            )
+        }
         return discovered.values.sortedBy { it.label.lowercase() }
     }
 
     fun launch(app: TvAppInfo): LaunchResult {
         return try {
             val intent = Intent(Intent.ACTION_MAIN).apply {
-                addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+                addCategory(
+                    if (app.isLeanbackNative) Intent.CATEGORY_LEANBACK_LAUNCHER else Intent.CATEGORY_LAUNCHER
+                )
                 component = ComponentName(app.packageName, app.activityName)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }

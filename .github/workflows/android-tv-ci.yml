@@ -137,9 +137,9 @@ jobs:
       - name: Collect Release Artifacts & SHA-256 Checksums
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/tvguardian-android-tv-v1.2.0-release.apk
-          cp app/build/outputs/bundle/release/app-release.aab dist/tvguardian-android-tv-v1.2.0-release.aab
-          cp app/build/outputs/apk/debug/app-debug.apk dist/tvguardian-android-tv-v1.2.0-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/tvguardian-android-tv-v1.2.1-release.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/tvguardian-android-tv-v1.2.1-release.aab
+          cp app/build/outputs/apk/debug/app-debug.apk dist/tvguardian-android-tv-v1.2.1-debug.apk
           (cd dist && sha256sum * > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
@@ -148,8 +148,8 @@ jobs:
         with:
           name: tvguardian-android-tv-release
           path: |
-            dist/tvguardian-android-tv-v1.2.0-release.apk
-            dist/tvguardian-android-tv-v1.2.0-release.aab
+            dist/tvguardian-android-tv-v1.2.1-release.apk
+            dist/tvguardian-android-tv-v1.2.1-release.aab
             dist/SHA256SUMS.txt
           retention-days: 30
 
@@ -157,7 +157,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tvguardian-android-tv-debug
-          path: dist/tvguardian-android-tv-v1.2.0-debug.apk
+          path: dist/tvguardian-android-tv-v1.2.1-debug.apk
           retention-days: 14
 
       - name: Publish GitHub Release
@@ -169,13 +169,13 @@ jobs:
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             TAG_NAME="${GITHUB_REF_NAME}"
           else
-            TAG_NAME="v1.2.0-tv"
+            TAG_NAME="v1.2.1-tv"
           fi
 
           if [[ "${TVGUARDIAN_SIGNING_MODE:-ci-ephemeral}" == "production" ]]; then
             SIGNING_NOTE="已使用仓库 GitHub Secrets 中的正式生产证书签名。"
           else
-            SIGNING_NOTE="当前未配置生产签名 Secrets，已使用 CI 临时证书签名，可直接通过 ADB 安装到 Android TV 验证；如需正式生产签名，请在仓库 Secrets 配置 ANDROID_KEYSTORE_BASE64 等 4 项参数。"
+            SIGNING_NOTE="当前未配置生产签名 Secrets，已使用 CI 临时证书签名，可直接通过 U 盘或 ADB 安装到 Android TV 验证；如需正式生产签名，请在仓库 Secrets 配置 ANDROID_KEYSTORE_BASE64 等 4 项参数。"
           fi
 
           cat > dist/RELEASE_NOTES.md <<EOF
@@ -183,26 +183,24 @@ jobs:
 
           基于 \`${GITHUB_REF_NAME}\`（\`${GITHUB_SHA:0:8}\`）自动构建并通过全部 4 阶段 Android TV 兼容性门禁。
 
-          ### 附件说明
-          - \`tvguardian-android-tv-v1.2.0-release.apk\`：启用 R8 混淆与资源压缩、包含 \`arm64-v8a\` 与 \`armeabi-v7a\`，已通过 16 KB ELF 页对齐校验的 TV 安装包。
-          - \`tvguardian-android-tv-v1.2.0-release.aab\`：Android App Bundle 分发包。
-          - \`tvguardian-android-tv-v1.2.0-debug.apk\`：调试安装包。
-          - \`SHA256SUMS.txt\`：安装包 SHA-256 校验值。
+          ### 国产电视兼容性增强（修复海尔等电视「解析安装包出现问题」）
+          - 最低兼容系统由 Android 8.0 (API 26) 降至 **Android 5.0 (API 21)**，覆盖海尔/海信/创维/小米/TCL 等中老款智能电视。
+          - 新增 **32 位 \`armeabi-v7a\`** 原生库支持（同时保留 64 位 \`arm64-v8a\` 与 \`x86_64\`，64 位满足 16 KB ELF 页对齐）。
+          - 应用图标与 TV Banner 替换为真实 PNG 位图资源（修复 Android 5.x–7.x 解析 \`<vector>\` 图标失败问题）。
+          - 补充标准 \`LAUNCHER\` 入口分类，确保国产电视桌面可正常展示应用图标，并启用 APK V1 + V2 + V3 全版本签名。
 
-          ### CI 门禁验证结果
-          - C++20 Native Core 单元测试（\`-Werror\`）：通过
-          - 离线 SQLite 题库（1–9 年级）与 SHA-256 哈希门禁：通过
-          - Android TV Manifest 兼容性与权限合规检查：通过
-          - Kotlin 单元测试（Debug + Release）、Android Lint TV 检查与 16 KB ELF 对齐校验：通过
+          ### 附件说明
+          - \`tvguardian-android-tv-v1.2.1-release.apk\`：全架构兼容版 Release 安装包（推荐 U 盘直接安装）。
+          - \`tvguardian-android-tv-v1.2.1-release.aab\`：Android App Bundle 分发包。
+          - \`tvguardian-android-tv-v1.2.1-debug.apk\`：调试安装包。
+          - \`SHA256SUMS.txt\`：安装包 SHA-256 校验值。
 
           ### 签名说明
           ${SIGNING_NOTE}
 
-          ### Android TV 安装命令
-          \`\`\`bash
-          adb connect <电视IP>:5555
-          adb install -r tvguardian-android-tv-v1.2.0-release.apk
-          \`\`\`
+          ### 安装方式
+          - **U 盘安装**：将 \`tvguardian-android-tv-v1.2.1-release.apk\` 复制到 FAT32 格式 U 盘根目录，插入电视 USB 口安装。
+          - **ADB 安装**：\`adb connect <电视IP>:5555 && adb install -r tvguardian-android-tv-v1.2.1-release.apk\`
 
           ### SHA-256 Checksums
           \`\`\`text
@@ -211,9 +209,9 @@ jobs:
           EOF
 
           ASSETS=(
-            "dist/tvguardian-android-tv-v1.2.0-release.apk"
-            "dist/tvguardian-android-tv-v1.2.0-release.aab"
-            "dist/tvguardian-android-tv-v1.2.0-debug.apk"
+            "dist/tvguardian-android-tv-v1.2.1-release.apk"
+            "dist/tvguardian-android-tv-v1.2.1-release.aab"
+            "dist/tvguardian-android-tv-v1.2.1-debug.apk"
             "dist/SHA256SUMS.txt"
           )
 

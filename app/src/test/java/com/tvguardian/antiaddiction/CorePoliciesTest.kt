@@ -16,7 +16,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
 
 class CorePoliciesTest {
 
@@ -54,16 +53,13 @@ class CorePoliciesTest {
 
     @Test
     fun saturdayReviewGateTriggersOnSaturdayAndMissedSunday() {
-        val saturday = LocalDate.of(2026, 12, 5)
-        val sunday = LocalDate.of(2026, 12, 6)
-        val monday = LocalDate.of(2026, 12, 7)
-        val week = WeekKeyCalculator.weekKey(saturday)
+        val week = WeekKeyCalculator.weekKey(2026, 12, 5)
 
-        assertTrue(WeekKeyCalculator.isSaturdayReviewRequired(saturday, 3, null))
-        assertTrue(WeekKeyCalculator.isSaturdayReviewRequired(sunday, 3, null))
-        assertFalse(WeekKeyCalculator.isSaturdayReviewRequired(saturday, 3, week))
-        assertFalse(WeekKeyCalculator.isSaturdayReviewRequired(saturday, 0, null))
-        assertFalse(WeekKeyCalculator.isSaturdayReviewRequired(monday, 3, null))
+        assertTrue(WeekKeyCalculator.isSaturdayReviewRequired(2026, 12, 5, 3, null))
+        assertTrue(WeekKeyCalculator.isSaturdayReviewRequired(2026, 12, 6, 3, null))
+        assertFalse(WeekKeyCalculator.isSaturdayReviewRequired(2026, 12, 5, 3, week))
+        assertFalse(WeekKeyCalculator.isSaturdayReviewRequired(2026, 12, 5, 0, null))
+        assertFalse(WeekKeyCalculator.isSaturdayReviewRequired(2026, 12, 7, 3, null))
     }
 
     @Test
@@ -124,8 +120,19 @@ class CorePoliciesTest {
         )
         assertEquals(ControlMode.MANAGED_KIOSK, verifiedKiosk)
 
+        val (api21Supported, _) = ControlModeResolver.resolve(
+            apiLevel = 21,
+            isTv = true,
+            isDefaultHome = true,
+            canScheduleExactAlarms = true,
+            isDeviceOwner = false,
+            lockTaskPermitted = false,
+            kioskVerifiedOnDevice = false
+        )
+        assertEquals(ControlMode.SOFT_HOME, api21Supported)
+
         val (unsupported, _) = ControlModeResolver.resolve(
-            apiLevel = 24,
+            apiLevel = 19,
             isTv = true,
             isDefaultHome = true,
             canScheduleExactAlarms = true,

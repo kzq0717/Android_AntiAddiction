@@ -1,10 +1,8 @@
 package com.tvguardian.antiaddiction.domain.policy
 
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.temporal.WeekFields
+import java.util.Calendar
+import java.util.Locale
+import java.util.TimeZone
 
 enum class QuestionType(val code: String, val nativeIndex: Int) {
     WORD_MEANING("WORD_MEANING", 0),
@@ -90,33 +88,77 @@ object TimeAccountCalculator {
 }
 
 object WeekKeyCalculator {
-    fun weekKey(epochMs: Long, zoneId: ZoneId = ZoneId.systemDefault()): String {
-        val date = Instant.ofEpochMilli(epochMs).atZone(zoneId).toLocalDate()
-        return weekKey(date)
+    private fun isoCalendar(timeZone: TimeZone = TimeZone.getDefault()): Calendar {
+        return Calendar.getInstance(timeZone, Locale.US).apply {
+            firstDayOfWeek = Calendar.MONDAY
+            minimalDaysInFirstWeek = 4
+        }
     }
 
-    fun weekKey(date: LocalDate): String {
-        val wf = WeekFields.ISO
-        val weekYear = date.get(wf.weekBasedYear())
-        val weekNum = date.get(wf.weekOfWeekBasedYear())
-        return "%04d-W%02d".format(weekYear, weekNum)
+    private fun calendarForDate(year: Int, month: Int, dayOfMonth: Int): Calendar {
+        return isoCalendar(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(year, month - 1, dayOfMonth, 12, 0, 0)
+        }
     }
 
-    fun dayKey(epochMs: Long, zoneId: ZoneId = ZoneId.systemDefault()): String {
-        val date = Instant.ofEpochMilli(epochMs).atZone(zoneId).toLocalDate()
-        return date.toString()
+    private fun isoWeekKey(cal: Calendar): String {
+        val weekNum = cal.get(Calendar.WEEK_OF_YEAR)
+        val calYear = cal.get(Calendar.YEAR)
+        val month = cal.get(Calendar.MONTH) + 1
+        val weekYear = when {
+            month == 1 && weekNum >= 52 -> calYear - 1
+            month == 12 && weekNum == 1 -> calYear + 1
+            else -> calYear
+        }
+        return String.format(Locale.US, "%04d-W%02d", weekYear, weekNum)
+    }
+
+    fun weekKey(epochMs: Long, timeZone: TimeZone = TimeZone.getDefault()): String {
+        val cal = isoCalendar(timeZone).apply { timeInMillis = epochMs }
+        return isoWeekKey(cal)
+    }
+
+    fun weekKey(year: Int, month: Int, dayOfMonth: Int): String {
+        return isoWeekKey(calendarForDate(year, month, dayOfMonth))
+    }
+
+    fun dayKey(epochMs: Long, timeZone: TimeZone = TimeZone.getDefault()): String {
+        val cal = isoCalendar(timeZone).apply { timeInMillis = epochMs }
+        return String.format(
+            Locale.US,
+            "%04d-%02d-%02d",
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH) + 1,
+            cal.get(Calendar.DAY_OF_MONTH)
+        )
     }
 
     fun isSaturdayReviewRequired(
-        date: LocalDate,
+        epochMs: Long,
+        mistakeCount: Int,
+        lastCompletedWeekKey: String?,
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): Boolean {
+        if (mistakeCount <= 0) return false
+        val cal = isoCalendar(timeZone).apply { timeInMillis = epochMs }
+        if (lastCompletedWeekKey == isoWeekKey(cal)) return false
+        val dow = cal.get(Calendar.DAY_OF_WEEK)
+        return dow == Calendar.SATURDAY || dow == Calendar.SUNDAY
+    }
+
+    fun isSaturdayReviewRequired(
+        year: Int,
+        month: Int,
+        dayOfMonth: Int,
         mistakeCount: Int,
         lastCompletedWeekKey: String?
     ): Boolean {
         if (mistakeCount <= 0) return false
-        val currentWeek = weekKey(date)
-        if (lastCompletedWeekKey == currentWeek) return false
-        // Trigger on Saturday or Sunday if Saturday was missed this week
-        return date.dayOfWeek == DayOfWeek.SATURDAY || date.dayOfWeek == DayOfWeek.SUNDAY
+        val cal = calendarForDate(year, month, dayOfMonth)
+        if (lastCompletedWeekKey == isoWeekKey(cal)) return false
+        val dow = cal.get(Calendar.DAY_OF_WEEK)
+        return dow == Calendar.SATURDAY || dow == Calendar.SUNDAY
     }
 }
 

@@ -17,16 +17,16 @@ android {
 
     defaultConfig {
         applicationId = "com.tvguardian.antiaddiction"
-        minSdk = 26
+        minSdk = 21
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.2.0"
+        versionCode = 2
+        versionName = "1.2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
-            // Production ABI targets 64-bit Android TV & Google TV; x86_64 included for TV emulator CI.
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            // Support both 32-bit domestic smart TVs (Haier/Xiaomi/Hisense/TCL) and 64-bit Android TV / Google TV.
+            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
         }
 
         externalNativeBuild {

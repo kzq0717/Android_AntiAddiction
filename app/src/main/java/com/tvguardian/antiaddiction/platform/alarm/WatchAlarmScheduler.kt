@@ -38,20 +38,36 @@ class WatchAlarmScheduler(private val context: Context) {
 
         if (canExact) {
             return try {
-                alarmManager.setExactAndAllowWhileIdle(
-                    AlarmManager.RTC_WAKEUP,
-                    deadlineEpochMs,
-                    pendingIntent
-                )
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    alarmManager.setExactAndAllowWhileIdle(
+                        AlarmManager.RTC_WAKEUP,
+                        deadlineEpochMs,
+                        pendingIntent
+                    )
+                } else {
+                    alarmManager.setExact(
+                        AlarmManager.RTC_WAKEUP,
+                        deadlineEpochMs,
+                        pendingIntent
+                    )
+                }
                 AlarmScheduleResult.ExactScheduled
             } catch (ex: SecurityException) {
-                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, deadlineEpochMs, pendingIntent)
+                scheduleInexact(deadlineEpochMs, pendingIntent)
                 AlarmScheduleResult.DegradedInexact("SecurityException: ${ex.message}")
             }
         }
 
-        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, deadlineEpochMs, pendingIntent)
+        scheduleInexact(deadlineEpochMs, pendingIntent)
         return AlarmScheduleResult.DegradedInexact("SCHEDULE_EXACT_ALARM permission not granted")
+    }
+
+    private fun scheduleInexact(deadlineEpochMs: Long, pendingIntent: PendingIntent) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, deadlineEpochMs, pendingIntent)
+        } else {
+            alarmManager.set(AlarmManager.RTC_WAKEUP, deadlineEpochMs, pendingIntent)
+        }
     }
 
     fun cancelDeadline(watchId: String) {
@@ -63,11 +79,13 @@ class WatchAlarmScheduler(private val context: Context) {
             action = ACTION_WATCH_EXPIRED
             putExtra(EXTRA_WATCH_ID, watchId)
         }
+        val flags = PendingIntent.FLAG_UPDATE_CURRENT or
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
         return PendingIntent.getBroadcast(
             context,
             REQUEST_CODE_WATCH_END,
             intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            flags
         )
     }
 
@@ -130,11 +148,13 @@ class WatchEndReceiver : BroadcastReceiver() {
         val openHomeIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
+        val piFlags = PendingIntent.FLAG_UPDATE_CURRENT or
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
         val pi = PendingIntent.getActivity(
             context,
             9002,
             openHomeIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            piFlags
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)

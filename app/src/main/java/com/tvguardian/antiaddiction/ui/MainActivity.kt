@@ -45,7 +45,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.LocalDate
 import java.util.UUID
 
 class MainActivity : AppCompatActivity() {
@@ -255,7 +254,7 @@ class MainActivity : AppCompatActivity() {
 
             val superMode = app.pinManager.isSuperModeActive()
             val saturdayGate = WeekKeyCalculator.isSaturdayReviewRequired(
-                date = LocalDate.now(),
+                epochMs = nowMs,
                 mistakeCount = mistakeCount,
                 lastCompletedWeekKey = reviewCompletedWeek
             )

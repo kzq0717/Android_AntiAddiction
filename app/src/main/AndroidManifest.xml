@@ -37,10 +37,11 @@
             android:screenOrientation="landscape"
             android:stateNotNeeded="true">
 
-            <!-- Android TV Leanback Launcher entry -->
+            <!-- Android TV Leanback + Domestic Smart TV Launcher entry -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
             <!-- HOME Launcher candidate (requires user or DPC selection; not a lock mechanism by itself) -->

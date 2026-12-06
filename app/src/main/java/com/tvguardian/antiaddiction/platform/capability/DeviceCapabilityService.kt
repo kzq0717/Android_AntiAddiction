@@ -45,8 +45,8 @@ object ControlModeResolver {
         kioskVerifiedOnDevice: Boolean
     ): Pair<ControlMode, List<String>> {
         val warnings = mutableListOf<String>()
-        if (apiLevel < 26) {
-            warnings += "Android API $apiLevel below V1.2 minimum baseline (API 26)."
+        if (apiLevel < 21) {
+            warnings += "Android API $apiLevel below V1.2.1 minimum baseline (API 21)."
             return ControlMode.UNSUPPORTED to warnings
         }
         if (!isTv) {
@@ -96,7 +96,11 @@ class AndroidDeviceCapabilityService(
             true
         }
 
-        val canWriteSettings = Settings.System.canWrite(context)
+        val canWriteSettings = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            Settings.System.canWrite(context)
+        } else {
+            true
+        }
 
         val dpm = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager
         val isDeviceOwner = dpm?.isDeviceOwnerApp(context.packageName) == true

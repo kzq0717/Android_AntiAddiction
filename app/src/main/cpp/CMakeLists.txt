@@ -19,10 +19,12 @@ target_compile_options(tvquiz_core PRIVATE
     -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 )
 
-# Ensure 16 KB ELF page alignment compatibility for Android 15+/TV quality gates.
-target_link_options(tvquiz_core PRIVATE
-    "-Wl,-z,max-page-size=16384"
-)
+# Ensure 16 KB ELF page alignment compatibility for 64-bit Android 15+/TV quality gates.
+if(ANDROID_ABI STREQUAL "arm64-v8a" OR ANDROID_ABI STREQUAL "x86_64")
+    target_link_options(tvquiz_core PRIVATE
+        "-Wl,-z,max-page-size=16384"
+    )
+endif()
 
 find_library(android_log_lib log)
 target_link_libraries(tvquiz_core PRIVATE ${android_log_lib})
