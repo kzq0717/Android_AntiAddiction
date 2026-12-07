@@ -11,6 +11,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
@@ -34,12 +35,14 @@ import com.tvguardian.antiaddiction.nativebridge.NativeRoundResult
 import com.tvguardian.antiaddiction.platform.alarm.WatchAlarmScheduler
 import com.tvguardian.antiaddiction.platform.audio.QuizSoundEffect
 import com.tvguardian.antiaddiction.platform.audio.TvAudioPlayer
+import com.tvguardian.antiaddiction.platform.boot.SystemHomeExitHelper
 import com.tvguardian.antiaddiction.platform.capability.DeviceCapabilitySnapshot
 import com.tvguardian.antiaddiction.platform.input.RemoteKeyDebouncer
 import com.tvguardian.antiaddiction.platform.kiosk.KioskPolicyController
 import com.tvguardian.antiaddiction.platform.packagecatalog.TvAppCatalog
 import com.tvguardian.antiaddiction.platform.packagecatalog.TvAppInfo
 import com.tvguardian.antiaddiction.security.license.LicenseCheckOutcome
+import com.tvguardian.antiaddiction.security.pin.PinVerifyResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -57,6 +60,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var kioskController: KioskPolicyController
     private val keyDebouncer = RemoteKeyDebouncer()
 
+    private enum class ParentPinMode {
+        SETUP_FIRST,
+        SETUP_CONFIRM,
+        VERIFY,
+        CHANGE_NEW,
+        CHANGE_CONFIRM
+    }
+
     private lateinit var tvStatusHeader: TextView
     private lateinit var tvModeSummary: TextView
     private lateinit var panelLicenseGate: LinearLayout
@@ -64,14 +75,18 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvLicenseStatusMsg: TextView
     private lateinit var btnRequestLicense: Button
     private lateinit var btnRefreshLicense: Button
+    private lateinit var btnLicenseExit: Button
     private lateinit var panelHome: LinearLayout
     private lateinit var panelQuiz: LinearLayout
     private lateinit var panelApps: LinearLayout
+    private lateinit var panelParentPin: LinearLayout
+    private lateinit var panelParentMenu: LinearLayout
 
     private lateinit var tvHomeDetails: TextView
     private lateinit var btnStartQuiz: Button
     private lateinit var btnOpenApps: Button
     private lateinit var btnGradeCycle: Button
+    private lateinit var btnParentControls: Button
 
     private lateinit var tvQuestionProgress: TextView
     private lateinit var tvCountdown: TextView
@@ -83,6 +98,21 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvAppsHeader: TextView
     private lateinit var appsContainer: LinearLayout
     private lateinit var btnBackHome: Button
+
+    private lateinit var tvPinTitle: TextView
+    private lateinit var tvPinDots: TextView
+    private lateinit var tvPinMessage: TextView
+    private lateinit var pinDigitButtons: Map<Int, Button>
+    private lateinit var btnPinDel: Button
+    private lateinit var btnPinCancel: Button
+
+    private lateinit var tvParentMenuStatus: TextView
+    private lateinit var btnParentExitApp: Button
+    private lateinit var btnParentToggleAutostart: Button
+    private lateinit var btnParentDefaultHome: Button
+    private lateinit var btnParentSuperMode: Button
+    private lateinit var btnParentChangePin: Button
+    private lateinit var btnParentClose: Button
 
     private var selectedGrade: Int = 7
     private var activeSessionId: Long? = null
@@ -96,6 +126,11 @@ class MainActivity : AppCompatActivity() {
     private var timerJob: Job? = null
     private var licenseAuthorized: Boolean = false
     private var licenseExpiryLabel: String = "未核验"
+
+    private var pinMode: ParentPinMode = ParentPinMode.VERIFY
+    private val pinBuffer = StringBuilder()
+    private var pendingNewPin: String = ""
+    private var pinBusy: Boolean = false
 
     private val screenEventReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -118,6 +153,7 @@ class MainActivity : AppCompatActivity() {
 
         bindViews()
         wireActions()
+        registerBackGuard()
 
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_ON)
@@ -126,6 +162,45 @@ class MainActivity : AppCompatActivity() {
         ContextCompat.registerReceiver(this, screenEventReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
 
         bootstrap()
+    }
+
+    private fun registerBackGuard() {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                when {
+                    panelParentPin.visibility == View.VISIBLE || panelParentMenu.visibility == View.VISIBLE -> {
+                        if (licenseAuthorized) {
+                            showPanel(panelHome)
+                            btnStartQuiz.requestFocus()
+                            refreshHomeState()
+                        } else {
+                            showPanel(panelLicenseGate)
+                            btnRequestLicense.requestFocus()
+                        }
+                    }
+                    panelApps.visibility == View.VISIBLE -> {
+                        showPanel(panelHome)
+                        btnStartQuiz.requestFocus()
+                        refreshHomeState()
+                    }
+                    panelQuiz.visibility == View.VISIBLE -> {
+                        timerJob?.cancel()
+                        showPanel(panelHome)
+                        btnStartQuiz.requestFocus()
+                        refreshHomeState()
+                    }
+                    panelHome.visibility == View.VISIBLE -> {
+                        // Prevent kids from casually bypassing anti-addiction with BACK; direct parents to PIN exit.
+                        tvModeSummary.text = getString(R.string.back_blocked_hint)
+                        btnParentControls.requestFocus()
+                    }
+                    panelLicenseGate.visibility == View.VISIBLE -> {
+                        tvLicenseStatusMsg.text = "如需退出，请将焦点移至「退出返回原桌面」按确认键。"
+                        btnLicenseExit.requestFocus()
+                    }
+                }
+            }
+        })
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -168,8 +243,39 @@ class MainActivity : AppCompatActivity() {
             ) {
                 return true
             }
+
+            if (panelParentPin.visibility == View.VISIBLE) {
+                val digit = mapNumericKeyCode(event.keyCode)
+                if (digit != null) {
+                    appendPinDigit(digit)
+                    return true
+                }
+                if (event.keyCode == KeyEvent.KEYCODE_DEL) {
+                    deleteLastPinDigit()
+                    return true
+                }
+            }
+
+            if (event.keyCode == KeyEvent.KEYCODE_MENU && panelHome.visibility == View.VISIBLE) {
+                openParentPinGate()
+                return true
+            }
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    private fun mapNumericKeyCode(keyCode: Int): Int? = when (keyCode) {
+        KeyEvent.KEYCODE_0, KeyEvent.KEYCODE_NUMPAD_0 -> 0
+        KeyEvent.KEYCODE_1, KeyEvent.KEYCODE_NUMPAD_1 -> 1
+        KeyEvent.KEYCODE_2, KeyEvent.KEYCODE_NUMPAD_2 -> 2
+        KeyEvent.KEYCODE_3, KeyEvent.KEYCODE_NUMPAD_3 -> 3
+        KeyEvent.KEYCODE_4, KeyEvent.KEYCODE_NUMPAD_4 -> 4
+        KeyEvent.KEYCODE_5, KeyEvent.KEYCODE_NUMPAD_5 -> 5
+        KeyEvent.KEYCODE_6, KeyEvent.KEYCODE_NUMPAD_6 -> 6
+        KeyEvent.KEYCODE_7, KeyEvent.KEYCODE_NUMPAD_7 -> 7
+        KeyEvent.KEYCODE_8, KeyEvent.KEYCODE_NUMPAD_8 -> 8
+        KeyEvent.KEYCODE_9, KeyEvent.KEYCODE_NUMPAD_9 -> 9
+        else -> null
     }
 
     private fun bindViews() {
@@ -180,14 +286,18 @@ class MainActivity : AppCompatActivity() {
         tvLicenseStatusMsg = findViewById(R.id.tv_license_status_msg)
         btnRequestLicense = findViewById(R.id.btn_request_license)
         btnRefreshLicense = findViewById(R.id.btn_refresh_license)
+        btnLicenseExit = findViewById(R.id.btn_license_exit)
         panelHome = findViewById(R.id.panel_home)
         panelQuiz = findViewById(R.id.panel_quiz)
         panelApps = findViewById(R.id.panel_apps)
+        panelParentPin = findViewById(R.id.panel_parent_pin)
+        panelParentMenu = findViewById(R.id.panel_parent_menu)
 
         tvHomeDetails = findViewById(R.id.tv_home_details)
         btnStartQuiz = findViewById(R.id.btn_start_quiz)
         btnOpenApps = findViewById(R.id.btn_open_apps)
         btnGradeCycle = findViewById(R.id.btn_grade_cycle)
+        btnParentControls = findViewById(R.id.btn_parent_controls)
 
         tvQuestionProgress = findViewById(R.id.tv_question_progress)
         tvCountdown = findViewById(R.id.tv_countdown)
@@ -204,11 +314,40 @@ class MainActivity : AppCompatActivity() {
         tvAppsHeader = findViewById(R.id.tv_apps_header)
         appsContainer = findViewById(R.id.apps_container)
         btnBackHome = findViewById(R.id.btn_back_home)
+
+        tvPinTitle = findViewById(R.id.tv_pin_title)
+        tvPinDots = findViewById(R.id.tv_pin_dots)
+        tvPinMessage = findViewById(R.id.tv_pin_message)
+        pinDigitButtons = mapOf(
+            0 to findViewById(R.id.btn_pin_0),
+            1 to findViewById(R.id.btn_pin_1),
+            2 to findViewById(R.id.btn_pin_2),
+            3 to findViewById(R.id.btn_pin_3),
+            4 to findViewById(R.id.btn_pin_4),
+            5 to findViewById(R.id.btn_pin_5),
+            6 to findViewById(R.id.btn_pin_6),
+            7 to findViewById(R.id.btn_pin_7),
+            8 to findViewById(R.id.btn_pin_8),
+            9 to findViewById(R.id.btn_pin_9)
+        )
+        btnPinDel = findViewById(R.id.btn_pin_del)
+        btnPinCancel = findViewById(R.id.btn_pin_cancel)
+
+        tvParentMenuStatus = findViewById(R.id.tv_parent_menu_status)
+        btnParentExitApp = findViewById(R.id.btn_parent_exit_app)
+        btnParentToggleAutostart = findViewById(R.id.btn_parent_toggle_autostart)
+        btnParentDefaultHome = findViewById(R.id.btn_parent_default_home)
+        btnParentSuperMode = findViewById(R.id.btn_parent_super_mode)
+        btnParentChangePin = findViewById(R.id.btn_parent_change_pin)
+        btnParentClose = findViewById(R.id.btn_parent_close)
     }
 
     private fun wireActions() {
         btnRequestLicense.setOnClickListener { submitLicenseRequest() }
         btnRefreshLicense.setOnClickListener { verifyLicenseAndRefresh() }
+        btnLicenseExit.setOnClickListener {
+            SystemHomeExitHelper.exitToOriginalTvHome(this, kioskController)
+        }
         btnGradeCycle.setOnClickListener {
             selectedGrade = if (selectedGrade >= 9) 1 else selectedGrade + 1
             btnGradeCycle.text = getString(R.string.grade_button_fmt, selectedGrade)
@@ -216,13 +355,57 @@ class MainActivity : AppCompatActivity() {
         }
         btnStartQuiz.setOnClickListener { startOrResumeQuizRound() }
         btnOpenApps.setOnClickListener { openTvAppLauncher() }
+        btnParentControls.setOnClickListener { openParentPinGate() }
         btnReplayAudio.setOnClickListener { audioPlayer.replayLastPrompt() }
         btnBackHome.setOnClickListener {
             showPanel(panelHome)
+            btnStartQuiz.requestFocus()
             refreshHomeState()
         }
         optionButtons.forEachIndexed { index, button ->
             button.setOnClickListener { submitOption(index) }
+        }
+
+        pinDigitButtons.forEach { (digit, btn) ->
+            btn.setOnClickListener { appendPinDigit(digit) }
+        }
+        btnPinDel.setOnClickListener { deleteLastPinDigit() }
+        btnPinCancel.setOnClickListener {
+            showPanel(panelHome)
+            btnStartQuiz.requestFocus()
+        }
+
+        btnParentExitApp.setOnClickListener {
+            app.pinManager.clearSuperMode()
+            SystemHomeExitHelper.exitToOriginalTvHome(this, kioskController)
+        }
+        btnParentToggleAutostart.setOnClickListener {
+            val nextEnabled = !app.bootPreferences.isAutoStartEnabled()
+            app.bootPreferences.setAutoStartEnabled(nextEnabled)
+            refreshParentMenuStatus(
+                if (nextEnabled) "已开启开机自启动：电视重启后将自动启动 TV Guardian。"
+                else "已关闭开机自启动：电视重启后将停留在原厂系统桌面。"
+            )
+        }
+        btnParentDefaultHome.setOnClickListener {
+            val opened = SystemHomeExitHelper.openDefaultHomeSettings(this)
+            if (!opened) {
+                refreshParentMenuStatus("当前电视系统隐藏了默认桌面入口，请在电视「系统设置 → 应用管理 → 默认应用」中调整。")
+            }
+        }
+        btnParentSuperMode.setOnClickListener {
+            app.pinManager.activateSuperMode(SystemClock.elapsedRealtime())
+            showPanel(panelHome)
+            btnOpenApps.requestFocus()
+            refreshHomeState()
+        }
+        btnParentChangePin.setOnClickListener {
+            openParentPinGate(forceChange = true)
+        }
+        btnParentClose.setOnClickListener {
+            showPanel(panelHome)
+            btnStartQuiz.requestFocus()
+            refreshHomeState()
         }
     }
 
@@ -337,10 +520,11 @@ class MainActivity : AppCompatActivity() {
                 timeDisplay,
                 mistakeCount
             )
+            val autoBoot = if (app.bootPreferences.isAutoStartEnabled()) "已开启" else "已关闭"
             tvHomeDetails.text = buildString {
                 append("设备: ${snapshot.manufacturer} ${snapshot.model} (API ${snapshot.apiLevel}) · 设备码: ${app.licenseManager.deviceCode}\n")
-                append("授权有效期: $licenseExpiryLabel · 运行模式: ${snapshot.controlMode.name} · 默认HOME=${snapshot.isDefaultHome}\n")
-                append("当前路由: ${dest.name} · Native核心=${if (NativeQuizBridge.isAvailable()) "C++20 OK" else "Unavailable"}")
+                append("授权有效期: $licenseExpiryLabel · 开机自启: $autoBoot · 默认HOME=${snapshot.isDefaultHome}\n")
+                append("运行模式: ${snapshot.controlMode.name} · 退出方式: 点击「家长管理 / 退出」或按遥控器菜单键")
                 if (snapshot.warnings.isNotEmpty()) {
                     append("\n提示: ${snapshot.warnings.first()}")
                 }
@@ -633,10 +817,168 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun openParentPinGate(forceChange: Boolean = false) {
+        pinBuffer.clear()
+        pendingNewPin = ""
+        pinBusy = false
+        pinMode = when {
+            forceChange -> ParentPinMode.CHANGE_NEW
+            app.bootPreferences.hasParentPin() -> ParentPinMode.VERIFY
+            else -> ParentPinMode.SETUP_FIRST
+        }
+        tvPinTitle.text = when (pinMode) {
+            ParentPinMode.SETUP_FIRST -> getString(R.string.parent_pin_title_setup)
+            ParentPinMode.CHANGE_NEW -> getString(R.string.parent_pin_title_change)
+            else -> getString(R.string.parent_pin_title_verify)
+        }
+        tvPinMessage.text = when (pinMode) {
+            ParentPinMode.SETUP_FIRST -> "使用遥控器方向键和确认键（或实体数字键）输入 6 位密码，用于安全退出软件与管理开机自启。"
+            ParentPinMode.CHANGE_NEW -> "请输入新的 6 位数字家长退出密码。"
+            else -> "输入 6 位家长密码后可安全退出软件、开关开机自启或修改默认电视桌面。"
+        }
+        updatePinDots()
+        showPanel(panelParentPin)
+        pinDigitButtons[1]?.requestFocus()
+    }
+
+    private fun appendPinDigit(digit: Int) {
+        if (pinBusy || pinBuffer.length >= 6) return
+        pinBuffer.append(digit)
+        updatePinDots()
+        if (pinBuffer.length == 6) {
+            processCompletedPin(pinBuffer.toString())
+        }
+    }
+
+    private fun deleteLastPinDigit() {
+        if (pinBusy || pinBuffer.isEmpty()) return
+        pinBuffer.deleteCharAt(pinBuffer.length - 1)
+        updatePinDots()
+    }
+
+    private fun updatePinDots() {
+        val len = pinBuffer.length
+        val display = (0 until 6).joinToString(" ") { idx -> if (idx < len) "●" else "○" }
+        tvPinDots.text = display
+    }
+
+    private fun processCompletedPin(enteredPin: String) {
+        when (pinMode) {
+            ParentPinMode.SETUP_FIRST, ParentPinMode.CHANGE_NEW -> {
+                pendingNewPin = enteredPin
+                pinBuffer.clear()
+                updatePinDots()
+                pinMode = if (pinMode == ParentPinMode.SETUP_FIRST) {
+                    ParentPinMode.SETUP_CONFIRM
+                } else {
+                    ParentPinMode.CHANGE_CONFIRM
+                }
+                tvPinTitle.text = getString(R.string.parent_pin_title_confirm)
+                tvPinMessage.text = "请再次输入相同的 6 位密码完成确认。"
+            }
+            ParentPinMode.SETUP_CONFIRM, ParentPinMode.CHANGE_CONFIRM -> {
+                if (enteredPin != pendingNewPin) {
+                    pinBuffer.clear()
+                    pendingNewPin = ""
+                    updatePinDots()
+                    pinMode = if (pinMode == ParentPinMode.SETUP_CONFIRM) {
+                        ParentPinMode.SETUP_FIRST
+                    } else {
+                        ParentPinMode.CHANGE_NEW
+                    }
+                    tvPinTitle.text = if (pinMode == ParentPinMode.SETUP_FIRST) {
+                        getString(R.string.parent_pin_title_setup)
+                    } else {
+                        getString(R.string.parent_pin_title_change)
+                    }
+                    tvPinMessage.text = "两次输入的密码不一致，请重新设置 6 位数字密码。"
+                    return
+                }
+                pinBusy = true
+                tvPinMessage.text = "正在安全加密保存家长密码..."
+                lifecycleScope.launch {
+                    val record = withContext(Dispatchers.Default) {
+                        app.pinManager.createPinHash(enteredPin)
+                    }
+                    app.bootPreferences.saveParentPin(record)
+                    pinBuffer.clear()
+                    pendingNewPin = ""
+                    pinBusy = false
+                    openParentMenu("已安全保存 6 位家长退出密码（PBKDF2-HMAC-SHA256 加盐存储）。")
+                }
+            }
+            ParentPinMode.VERIFY -> {
+                val stored = app.bootPreferences.loadParentPin()
+                if (stored == null) {
+                    openParentPinGate(forceChange = false)
+                    return
+                }
+                pinBusy = true
+                tvPinMessage.text = "正在验证家长密码..."
+                lifecycleScope.launch {
+                    val nowMs = System.currentTimeMillis()
+                    val result = withContext(Dispatchers.Default) {
+                        app.pinManager.verifyPin(
+                            candidatePin = enteredPin,
+                            stored = stored,
+                            failedAttempts = app.bootPreferences.getPinFailedAttempts(),
+                            lockoutUntilMs = app.bootPreferences.getPinLockoutUntilMs(),
+                            nowMs = nowMs
+                        )
+                    }
+                    pinBuffer.clear()
+                    updatePinDots()
+                    pinBusy = false
+                    when (result) {
+                        is PinVerifyResult.Success -> {
+                            app.bootPreferences.clearPinFailures()
+                            openParentMenu("身份验证通过，可执行安全退出或调整开机启动策略。")
+                        }
+                        is PinVerifyResult.LockedOut -> {
+                            val sec = ((result.remainingLockoutMs + 999L) / 1_000L).coerceAtLeast(1L)
+                            tvPinMessage.text = "密码错误次数过多，请等待 ${sec} 秒后再试。"
+                        }
+                        is PinVerifyResult.Failed -> {
+                            app.bootPreferences.recordPinFailure(
+                                failedAttempts = result.failedAttempts,
+                                lockoutUntilMs = nowMs + result.nextLockoutMs
+                            )
+                            val lockSec = (result.nextLockoutMs / 1_000L).coerceAtLeast(1L)
+                            tvPinMessage.text = "家长密码错误（第 ${result.failedAttempts} 次），请等待 ${lockSec} 秒后重试。"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun openParentMenu(note: String = "") {
+        showPanel(panelParentMenu)
+        refreshParentMenuStatus(note)
+        btnParentExitApp.requestFocus()
+    }
+
+    private fun refreshParentMenuStatus(note: String = "") {
+        lifecycleScope.launch {
+            val snapshot = withContext(Dispatchers.IO) { app.capabilityService.inspect() }
+            val oemList = withContext(Dispatchers.IO) { SystemHomeExitHelper.findOriginalTvLaunchers(this@MainActivity) }
+            val autoStart = app.bootPreferences.isAutoStartEnabled()
+            btnParentToggleAutostart.text = if (autoStart) "开机自动启动：已开启" else "开机自动启动：已关闭"
+            val oemName = oemList.firstOrNull()?.label ?: "电视原厂系统桌面"
+            tvParentMenuStatus.text = buildString {
+                if (note.isNotBlank()) append("$note\n")
+                append("开机自启开关: ${if (autoStart) "已开启" else "已关闭"} · 默认HOME桌面: ${if (snapshot.isDefaultHome) "已设本软件" else "未设置（建议点下方开启以防国产电视拦截自启）"}\n")
+                append("退出后将自动切回: $oemName")
+            }
+        }
+    }
+
     private fun showPanel(target: View) {
         panelLicenseGate.visibility = if (target == panelLicenseGate) View.VISIBLE else View.GONE
         panelHome.visibility = if (target == panelHome) View.VISIBLE else View.GONE
         panelQuiz.visibility = if (target == panelQuiz) View.VISIBLE else View.GONE
         panelApps.visibility = if (target == panelApps) View.VISIBLE else View.GONE
+        panelParentPin.visibility = if (target == panelParentPin) View.VISIBLE else View.GONE
+        panelParentMenu.visibility = if (target == panelParentMenu) View.VISIBLE else View.GONE
     }
 }

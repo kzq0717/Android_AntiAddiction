@@ -15,5 +15,22 @@
     <string name="license_code_placeholder">TVG-XXXX-XXXX-XXXX</string>
     <string name="btn_request_license">申请授权使用</string>
     <string name="btn_refresh_license">刷新授权状态</string>
+    <string name="btn_license_exit">退出返回原桌面</string>
     <string name="license_checking">正在连接授权端核验本机授权有效期...</string>
+    <string name="btn_parent_controls">家长管理 / 退出</string>
+    <string name="boot_channel_name">开机自启动守护</string>
+    <string name="boot_channel_desc">电视重启后自动唤起 TV Guardian 防沉迷桌面</string>
+    <string name="boot_launch_title">TV Guardian 防沉迷已开机启动</string>
+    <string name="boot_launch_body">请点击进入英语答题或家长管控中心。</string>
+    <string name="parent_pin_title_setup">首次使用：请设置 6 位家长退出密码</string>
+    <string name="parent_pin_title_confirm">请再次输入 6 位家长退出密码确认</string>
+    <string name="parent_pin_title_verify">请输入 6 位家长密码（管理开机自启 / 安全退出）</string>
+    <string name="parent_pin_title_change">请输入新的 6 位家长退出密码</string>
+    <string name="parent_menu_title">家长管控与安全退出中心</string>
+    <string name="btn_parent_exit_app">安全退出软件（返回电视原桌面）</string>
+    <string name="btn_parent_default_home">设置 / 取消默认电视桌面</string>
+    <string name="btn_parent_super_mode">开启本次临时超级模式 (∞)</string>
+    <string name="btn_parent_change_pin">修改 6 位家长密码</string>
+    <string name="btn_parent_close">返回学习主页</string>
+    <string name="back_blocked_hint">防沉迷守护中：请点击「家长管理 / 退出」或按遥控器菜单键输入家长密码安全退出。</string>
 </resources>

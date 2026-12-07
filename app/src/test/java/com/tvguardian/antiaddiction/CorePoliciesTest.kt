@@ -7,6 +7,7 @@ import com.tvguardian.antiaddiction.domain.policy.LedgerEntryRecord
 import com.tvguardian.antiaddiction.domain.policy.LedgerEventType
 import com.tvguardian.antiaddiction.domain.policy.TimeAccountCalculator
 import com.tvguardian.antiaddiction.domain.policy.WeekKeyCalculator
+import com.tvguardian.antiaddiction.platform.boot.BootLaunchPolicy
 import com.tvguardian.antiaddiction.platform.capability.ControlMode
 import com.tvguardian.antiaddiction.platform.capability.ControlModeResolver
 import com.tvguardian.antiaddiction.platform.input.RemoteKeyDebouncer
@@ -223,5 +224,15 @@ class CorePoliciesTest {
         )
         assertFalse(rolledBack.authorized)
         assertEquals(LicenseStatus.OFFLINE_REQUIRED, rolledBack.status)
+    }
+
+    @Test
+    fun bootLaunchPolicyHandlesRebootAndQuickBootActions() {
+        assertTrue(BootLaunchPolicy.shouldAutoLaunchOnAction("android.intent.action.BOOT_COMPLETED", true))
+        assertTrue(BootLaunchPolicy.shouldAutoLaunchOnAction("android.intent.action.QUICKBOOT_POWERON", true))
+        assertTrue(BootLaunchPolicy.shouldAutoLaunchOnAction("android.intent.action.MY_PACKAGE_REPLACED", true))
+        assertFalse(BootLaunchPolicy.shouldAutoLaunchOnAction("android.intent.action.BOOT_COMPLETED", false))
+        assertFalse(BootLaunchPolicy.shouldAutoLaunchOnAction("android.intent.action.TIME_SET", true))
+        assertFalse(BootLaunchPolicy.shouldAutoLaunchOnAction(null, true))
     }
 }

@@ -39,4 +39,13 @@ class KioskPolicyController(private val context: Context) {
         manager.setLockTaskPackages(adminComponent, arrayOf(context.packageName))
         return PolicyResult.Applied
     }
+
+    fun releaseLockTaskForParentExit(): PolicyResult {
+        val manager = dpm ?: return PolicyResult.Unavailable("DevicePolicyManager unavailable")
+        if (!manager.isDeviceOwnerApp(context.packageName)) {
+            return PolicyResult.Unavailable("Not provisioned as Device Owner")
+        }
+        manager.setLockTaskPackages(adminComponent, emptyArray())
+        return PolicyResult.Applied
+    }
 }
