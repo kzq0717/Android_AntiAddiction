@@ -139,9 +139,9 @@ jobs:
       - name: Collect Release Artifacts & SHA-256 Checksums
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/tvguardian-android-tv-v1.3.1-release.apk
-          cp app/build/outputs/bundle/release/app-release.aab dist/tvguardian-android-tv-v1.3.1-release.aab
-          cp app/build/outputs/apk/debug/app-debug.apk dist/tvguardian-android-tv-v1.3.1-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/tvguardian-android-tv-v1.4.0-release.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/tvguardian-android-tv-v1.4.0-release.aab
+          cp app/build/outputs/apk/debug/app-debug.apk dist/tvguardian-android-tv-v1.4.0-debug.apk
           (cd dist && sha256sum * > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
@@ -150,8 +150,8 @@ jobs:
         with:
           name: tvguardian-android-tv-release
           path: |
-            dist/tvguardian-android-tv-v1.3.1-release.apk
-            dist/tvguardian-android-tv-v1.3.1-release.aab
+            dist/tvguardian-android-tv-v1.4.0-release.apk
+            dist/tvguardian-android-tv-v1.4.0-release.aab
             dist/SHA256SUMS.txt
           retention-days: 30
 
@@ -159,7 +159,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tvguardian-android-tv-debug
-          path: dist/tvguardian-android-tv-v1.3.1-debug.apk
+          path: dist/tvguardian-android-tv-v1.4.0-debug.apk
           retention-days: 14
 
       - name: Publish GitHub Release
@@ -171,7 +171,7 @@ jobs:
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             TAG_NAME="${GITHUB_REF_NAME}"
           else
-            TAG_NAME="v1.3.1-tv"
+            TAG_NAME="v1.4.0-tv"
           fi
 
           if [[ "${TVGUARDIAN_SIGNING_MODE:-ci-ephemeral}" == "production" ]]; then
@@ -185,19 +185,15 @@ jobs:
 
           基于 \`${GITHUB_REF_NAME}\`（\`${GITHUB_SHA:0:8}\`）自动构建并通过全部 4 阶段 Android TV 兼容性门禁。
 
-          ### V1.3.1 重点修复：开机自动启动 + 家长 6 位密码安全退出机制
-          - **开机自动启动**：\`BootReceiver\` 现已完整监听 \`BOOT_COMPLETED\`、\`LOCKED_BOOT_COMPLETED\`、国产电视休眠快启 \`QUICKBOOT_POWERON\` 与升级重启事件，电视重启后自动唤起 TV Guardian（并在 Android 10+ 后台启动受限机型上提供高优先级通知兜底与「一键设为默认桌面」入口）。
-          - **家长安全退出与防误退**：学习主页拦截孩子误按遥控器「返回键」退出；家长点击主页 **「家长管理 / 退出」** 或按遥控器 **菜单键 (MENU)**，通过遥控器方向键虚拟数字键盘设置/输入 6 位家长密码（PBKDF2-HMAC-SHA256 加盐存储），即可：
-            1. **安全退出软件（自动切回海尔/小米/海信等电视原厂桌面）**；
-            2. **一键开关「开机自动启动」**；
-            3. **一键打开「默认电视桌面设置」**（设为或取消默认桌面）；
-            4. **开启本次临时超级模式 (∞)** 或 **修改家长密码**。
-          - 未授权鉴权页同时提供「退出返回原桌面」按钮，避免未激活时锁死电视。
+          ### V1.4.0 重点新增：语文 & 数学全学段（1–9 年级）离线题库与学科切换
+          - **三学科全覆盖（英语 / 语文 / 数学）**：离线 SQLite 题库新增统编版语文（字音字形、成语俗语、古诗文名句、词义语境、文学常识）与人教/北师大版数学（口算与运算、分数与比例、方程与代数、几何与图形、生活应用题），共 615 道全量校验离线题目，覆盖小学 1 年级至初中 9 年级。
+          - **遥控器一键切换学科**：学习主页新增 **「切换学科：英语 / 语文 / 数学」** 遥控器按钮，各学科严格按 1–9 年级固定 30 题配比由 C++20 原生引擎确定性出题，并独立记录错题与答题进度。
+          - **继承 V1.3.1 核心能力**：保留开机自启动守护、家长 6 位密码安全退出中心、硬件绑定授权、以及 Android 5.0+（含海尔/小米/海信/TCL 32位与64位电视）全架构兼容。
 
           ### 附件说明
-          - \`tvguardian-android-tv-v1.3.1-release.apk\`：全架构兼容版 Release 安装包（推荐 U 盘或手机无线推送安装）。
-          - \`tvguardian-android-tv-v1.3.1-release.aab\`：Android App Bundle 分发包。
-          - \`tvguardian-android-tv-v1.3.1-debug.apk\`：调试安装包。
+          - \`tvguardian-android-tv-v1.4.0-release.apk\`：全架构兼容版 Release 安装包（推荐 U 盘或手机无线推送安装）。
+          - \`tvguardian-android-tv-v1.4.0-release.aab\`：Android App Bundle 分发包。
+          - \`tvguardian-android-tv-v1.4.0-debug.apk\`：调试安装包。
           - \`SHA256SUMS.txt\`：安装包 SHA-256 校验值。
 
           ### 签名与服务端配置说明
@@ -205,8 +201,8 @@ jobs:
           如需将客户端指向自有授权服务域名，请在仓库 Settings → Variables 配置 \`TVGUARDIAN_LICENSE_API_URL\` 后重新运行构建。
 
           ### 安装方式
-          - **U 盘安装**：将 \`tvguardian-android-tv-v1.3.1-release.apk\` 复制到 FAT32 格式 U 盘根目录，插入电视 USB 口安装。
-          - **ADB 安装**：\`adb connect <电视IP>:5555 && adb install -r tvguardian-android-tv-v1.3.1-release.apk\`
+          - **U 盘安装**：将 \`tvguardian-android-tv-v1.4.0-release.apk\` 复制到 FAT32 格式 U 盘根目录，插入电视 USB 口安装。
+          - **ADB 安装**：\`adb connect <电视IP>:5555 && adb install -r tvguardian-android-tv-v1.4.0-release.apk\`
 
           ### SHA-256 Checksums
           \`\`\`text
@@ -215,9 +211,9 @@ jobs:
           EOF
 
           ASSETS=(
-            "dist/tvguardian-android-tv-v1.3.1-release.apk"
-            "dist/tvguardian-android-tv-v1.3.1-release.aab"
-            "dist/tvguardian-android-tv-v1.3.1-debug.apk"
+            "dist/tvguardian-android-tv-v1.4.0-release.apk"
+            "dist/tvguardian-android-tv-v1.4.0-release.aab"
+            "dist/tvguardian-android-tv-v1.4.0-debug.apk"
             "dist/SHA256SUMS.txt"
           )
 

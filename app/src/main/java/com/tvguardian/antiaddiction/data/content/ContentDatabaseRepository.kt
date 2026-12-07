@@ -3,6 +3,7 @@ package com.tvguardian.antiaddiction.data.content
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import com.tvguardian.antiaddiction.domain.policy.QuestionType
+import com.tvguardian.antiaddiction.domain.policy.SubjectCode
 import com.tvguardian.antiaddiction.nativebridge.NativeCandidateDto
 import org.json.JSONObject
 import java.io.File
@@ -16,6 +17,7 @@ data class ContentOption(
 
 data class ContentQuestion(
     val questionId: Long,
+    val subjectCode: SubjectCode = SubjectCode.ENGLISH,
     val type: QuestionType,
     val gradeMin: Int,
     val gradeMax: Int,
@@ -83,7 +85,10 @@ class ContentDatabaseRepository(private val context: Context) {
         }
     }
 
-    fun loadCandidatesForGrade(grade: Int): List<NativeCandidateDto> {
+    fun loadCandidatesForGrade(
+        grade: Int,
+        subject: SubjectCode = SubjectCode.ENGLISH
+    ): List<NativeCandidateDto> {
         if (!dbFile.exists()) return emptyList()
         val db = SQLiteDatabase.openDatabase(dbFile.path, null, SQLiteDatabase.OPEN_READONLY)
         val result = ArrayList<NativeCandidateDto>()
@@ -92,11 +97,11 @@ class ContentDatabaseRepository(private val context: Context) {
                 """
                 SELECT question_id, type_code, grade_min, grade_max
                 FROM Question
-                WHERE subject_code = 'ENGLISH'
+                WHERE subject_code = ?
                   AND status = 'PUBLISHED'
                   AND grade_min <= ? AND grade_max >= ?
                 """.trimIndent(),
-                arrayOf(grade.toString(), grade.toString())
+                arrayOf(subject.code, grade.toString(), grade.toString())
             )
             qCursor.use { qc ->
                 while (qc.moveToNext()) {
@@ -138,9 +143,9 @@ class ContentDatabaseRepository(private val context: Context) {
         db.use { sqlite ->
             val qCursor = sqlite.rawQuery(
                 """
-                SELECT q.question_id, q.type_code, q.grade_min, q.grade_max, q.stem, q.explanation, a.relative_path
+                SELECT q.question_id, q.subject_code, q.type_code, q.grade_min, q.grade_max, q.stem, q.explanation, a.relative_path
                 FROM Question q
-                JOIN AudioAsset a ON a.audio_id = q.prompt_audio_id
+                LEFT JOIN AudioAsset a ON a.audio_id = q.prompt_audio_id
                 WHERE q.question_id = ?
                 LIMIT 1
                 """.trimIndent(),
@@ -148,7 +153,8 @@ class ContentDatabaseRepository(private val context: Context) {
             )
             qCursor.use { qc ->
                 if (!qc.moveToFirst()) return null
-                val type = QuestionType.fromCode(qc.getString(1)) ?: return null
+                val subject = SubjectCode.fromCode(qc.getString(1) ?: "ENGLISH")
+                val type = QuestionType.fromCode(qc.getString(2)) ?: return null
                 val opts = ArrayList<ContentOption>(4)
                 val oCursor = sqlite.rawQuery(
                     "SELECT option_id, option_text, is_correct FROM AnswerOption WHERE question_id = ?",
@@ -167,12 +173,13 @@ class ContentDatabaseRepository(private val context: Context) {
                 }
                 return ContentQuestion(
                     questionId = qc.getLong(0),
+                    subjectCode = subject,
                     type = type,
-                    gradeMin = qc.getInt(2),
-                    gradeMax = qc.getInt(3),
-                    stem = qc.getString(4),
-                    explanation = qc.getString(5),
-                    promptAudioPath = qc.getString(6),
+                    gradeMin = qc.getInt(3),
+                    gradeMax = qc.getInt(4),
+                    stem = qc.getString(5),
+                    explanation = qc.getString(6),
+                    promptAudioPath = qc.getString(7) ?: "",
                     options = opts
                 )
             }

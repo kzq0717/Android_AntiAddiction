@@ -2,7 +2,10 @@
     <string name="app_name">TV Guardian 防沉迷</string>
     <string name="header_status_fmt">TV Guardian · 模式:%1$s · 今日可用:%2$s · 错题:%3$d</string>
     <string name="btn_start_quiz">开始 / 恢复 30 题答题</string>
+    <string name="start_quiz_subject_fmt">开始 %1$s 30 题挑战</string>
     <string name="btn_open_apps">打开电视应用列表</string>
+    <string name="btn_subject_default">切换学科：英语</string>
+    <string name="subject_button_fmt">切换学科：%1$s</string>
     <string name="btn_grade_default">当前年级：7 年级</string>
     <string name="grade_button_fmt">切换年级：%1$d 年级</string>
     <string name="btn_replay_audio">重听题干语音</string>
@@ -21,7 +24,7 @@
     <string name="boot_channel_name">开机自启动守护</string>
     <string name="boot_channel_desc">电视重启后自动唤起 TV Guardian 防沉迷桌面</string>
     <string name="boot_launch_title">TV Guardian 防沉迷已开机启动</string>
-    <string name="boot_launch_body">请点击进入英语答题或家长管控中心。</string>
+    <string name="boot_launch_body">请点击进入英语 / 语文 / 数学答题或家长管控中心。</string>
     <string name="parent_pin_title_setup">首次使用：请设置 6 位家长退出密码</string>
     <string name="parent_pin_title_confirm">请再次输入 6 位家长退出密码确认</string>
     <string name="parent_pin_title_verify">请输入 6 位家长密码（管理开机自启 / 安全退出）</string>

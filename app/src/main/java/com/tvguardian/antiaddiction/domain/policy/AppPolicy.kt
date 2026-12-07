@@ -4,14 +4,46 @@ import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
 
-enum class QuestionType(val code: String, val nativeIndex: Int) {
-    WORD_MEANING("WORD_MEANING", 0),
-    SOCIAL_PHRASE("SOCIAL_PHRASE", 1),
-    WORD_FILL("WORD_FILL", 2),
-    SPELLING_COMPLETION("SPELLING_COMPLETION", 3),
-    SOUND_RECOGNITION("SOUND_RECOGNITION", 4),
-    WORD_CLASS("WORD_CLASS", 5),
-    LISTENING_MEANING("LISTENING_MEANING", 6);
+enum class SubjectCode(val code: String, val displayName: String) {
+    ENGLISH("ENGLISH", "英语"),
+    CHINESE("CHINESE", "语文"),
+    MATH("MATH", "数学");
+
+    fun next(): SubjectCode = when (this) {
+        ENGLISH -> CHINESE
+        CHINESE -> MATH
+        MATH -> ENGLISH
+    }
+
+    companion object {
+        fun fromCode(code: String): SubjectCode =
+            entries.firstOrNull { it.code == code } ?: ENGLISH
+    }
+}
+
+enum class QuestionType(val code: String, val nativeIndex: Int, val displayName: String) {
+    // English (7 types -> nativeIndex 0..6)
+    WORD_MEANING("WORD_MEANING", 0, "词义选择"),
+    SOCIAL_PHRASE("SOCIAL_PHRASE", 1, "交际用语"),
+    WORD_FILL("WORD_FILL", 2, "语境填空"),
+    SPELLING_COMPLETION("SPELLING_COMPLETION", 3, "拼写补全"),
+    SOUND_RECOGNITION("SOUND_RECOGNITION", 4, "辨音选词"),
+    WORD_CLASS("WORD_CLASS", 5, "词性辨析"),
+    LISTENING_MEANING("LISTENING_MEANING", 6, "听音选义"),
+
+    // Chinese (5 types -> nativeIndex 0..4)
+    CN_PINYIN("CN_PINYIN", 0, "字音字形"),
+    CN_IDIOM("CN_IDIOM", 1, "成语俗语"),
+    CN_POETRY("CN_POETRY", 2, "古诗文名句"),
+    CN_WORD_CHOICE("CN_WORD_CHOICE", 3, "词义语境"),
+    CN_LITERATURE("CN_LITERATURE", 4, "文学常识"),
+
+    // Mathematics (5 types -> nativeIndex 0..4)
+    MATH_ARITHMETIC("MATH_ARITHMETIC", 0, "口算与运算"),
+    MATH_FRACTION_RATIO("MATH_FRACTION_RATIO", 1, "分数与比例"),
+    MATH_EQUATION("MATH_EQUATION", 2, "方程与代数"),
+    MATH_GEOMETRY("MATH_GEOMETRY", 3, "几何与图形"),
+    MATH_WORD_PROBLEM("MATH_WORD_PROBLEM", 4, "生活应用题");
 
     companion object {
         fun fromCode(code: String): QuestionType? = entries.firstOrNull { it.code == code }
@@ -31,12 +63,26 @@ object AppPolicy {
     const val CONTENT_SCHEMA_VERSION = 1
     const val NATIVE_ENGINE_VERSION = 1
 
-    fun typeQuotasForGrade(grade: Int): IntArray = when {
-        grade <= 2 -> intArrayOf(10, 8, 4, 3, 2, 0, 3)
-        grade <= 4 -> intArrayOf(8, 6, 5, 4, 2, 1, 4)
-        grade <= 6 -> intArrayOf(7, 5, 5, 4, 3, 2, 4)
-        else -> intArrayOf(7, 5, 5, 4, 4, 3, 2)
+    fun typeQuotasFor(subject: SubjectCode, grade: Int): IntArray = when (subject) {
+        SubjectCode.ENGLISH -> when {
+            grade <= 2 -> intArrayOf(10, 8, 4, 3, 2, 0, 3)
+            grade <= 4 -> intArrayOf(8, 6, 5, 4, 2, 1, 4)
+            grade <= 6 -> intArrayOf(7, 5, 5, 4, 3, 2, 4)
+            else -> intArrayOf(7, 5, 5, 4, 4, 3, 2)
+        }
+        SubjectCode.CHINESE -> when {
+            grade <= 2 -> intArrayOf(10, 5, 7, 5, 3, 0, 0)
+            grade <= 6 -> intArrayOf(6, 8, 6, 6, 4, 0, 0)
+            else -> intArrayOf(5, 7, 7, 5, 6, 0, 0)
+        }
+        SubjectCode.MATH -> when {
+            grade <= 2 -> intArrayOf(14, 0, 4, 6, 6, 0, 0)
+            grade <= 6 -> intArrayOf(8, 6, 4, 6, 6, 0, 0)
+            else -> intArrayOf(5, 6, 7, 6, 6, 0, 0)
+        }
     }
+
+    fun typeQuotasForGrade(grade: Int): IntArray = typeQuotasFor(SubjectCode.ENGLISH, grade)
 }
 
 enum class LedgerEventType {

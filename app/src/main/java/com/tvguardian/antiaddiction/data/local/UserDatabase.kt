@@ -100,6 +100,9 @@ interface QuizDao {
     @Query("SELECT * FROM quiz_session WHERE state = 'ACTIVE' ORDER BY createdAtEpochMs DESC LIMIT 1")
     suspend fun findActiveSession(): QuizSessionEntity?
 
+    @Query("SELECT * FROM quiz_session WHERE state = 'ACTIVE' AND subjectCode = :subjectCode AND grade = :grade ORDER BY createdAtEpochMs DESC LIMIT 1")
+    suspend fun findActiveSessionFor(subjectCode: String, grade: Int): QuizSessionEntity?
+
     @Query("SELECT * FROM quiz_session_question WHERE sessionId = :sessionId ORDER BY sequenceNo ASC")
     suspend fun getSessionQuestions(sessionId: Long): List<QuizSessionQuestionEntity>
 

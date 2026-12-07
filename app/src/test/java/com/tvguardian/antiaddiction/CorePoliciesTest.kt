@@ -5,6 +5,8 @@ import com.tvguardian.antiaddiction.domain.policy.HomeDestination
 import com.tvguardian.antiaddiction.domain.policy.HomeRouter
 import com.tvguardian.antiaddiction.domain.policy.LedgerEntryRecord
 import com.tvguardian.antiaddiction.domain.policy.LedgerEventType
+import com.tvguardian.antiaddiction.domain.policy.QuestionType
+import com.tvguardian.antiaddiction.domain.policy.SubjectCode
 import com.tvguardian.antiaddiction.domain.policy.TimeAccountCalculator
 import com.tvguardian.antiaddiction.domain.policy.WeekKeyCalculator
 import com.tvguardian.antiaddiction.platform.boot.BootLaunchPolicy
@@ -25,14 +27,24 @@ class CorePoliciesTest {
 
     @Test
     fun gradeQuotasAlwaysSumTo30() {
-        for (grade in 1..9) {
-            val quotas = AppPolicy.typeQuotasForGrade(grade)
-            assertEquals(7, quotas.size)
-            assertEquals(30, quotas.sum())
-            if (grade <= 2) {
-                assertEquals(0, quotas[5]) // WORD_CLASS disabled for Grades 1-2
+        for (subject in SubjectCode.entries) {
+            for (grade in 1..9) {
+                val quotas = AppPolicy.typeQuotasFor(subject, grade)
+                assertEquals(7, quotas.size)
+                assertEquals(30, quotas.sum())
+                if (subject == SubjectCode.ENGLISH && grade <= 2) {
+                    assertEquals(0, quotas[5]) // WORD_CLASS disabled for Grades 1-2
+                }
+                if (subject == SubjectCode.MATH && grade <= 2) {
+                    assertEquals(0, quotas[1]) // FRACTION_RATIO disabled for Grades 1-2
+                }
             }
         }
+        assertEquals(SubjectCode.CHINESE, SubjectCode.ENGLISH.next())
+        assertEquals(SubjectCode.MATH, SubjectCode.CHINESE.next())
+        assertEquals(SubjectCode.ENGLISH, SubjectCode.MATH.next())
+        assertEquals(QuestionType.CN_POETRY, QuestionType.fromCode("CN_POETRY"))
+        assertEquals(QuestionType.MATH_GEOMETRY, QuestionType.fromCode("MATH_GEOMETRY"))
     }
 
     @Test

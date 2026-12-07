@@ -26,8 +26,8 @@ android {
         applicationId = "com.tvguardian.antiaddiction"
         minSdk = 21
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.3.1"
+        versionCode = 5
+        versionName = "1.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "LICENSE_SERVER_BASE_URL", "\"$licenseServerBaseUrl\"")

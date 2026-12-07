@@ -28,6 +28,7 @@ import com.tvguardian.antiaddiction.domain.policy.AppPolicy
 import com.tvguardian.antiaddiction.domain.policy.HomeDestination
 import com.tvguardian.antiaddiction.domain.policy.HomeRouter
 import com.tvguardian.antiaddiction.domain.policy.LedgerEventType
+import com.tvguardian.antiaddiction.domain.policy.SubjectCode
 import com.tvguardian.antiaddiction.domain.policy.TimeAccountCalculator
 import com.tvguardian.antiaddiction.domain.policy.WeekKeyCalculator
 import com.tvguardian.antiaddiction.nativebridge.NativeQuizBridge
@@ -85,6 +86,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvHomeDetails: TextView
     private lateinit var btnStartQuiz: Button
     private lateinit var btnOpenApps: Button
+    private lateinit var btnSubjectCycle: Button
     private lateinit var btnGradeCycle: Button
     private lateinit var btnParentControls: Button
 
@@ -114,6 +116,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnParentChangePin: Button
     private lateinit var btnParentClose: Button
 
+    private var selectedSubject: SubjectCode = SubjectCode.ENGLISH
     private var selectedGrade: Int = 7
     private var activeSessionId: Long? = null
     private var sessionQuestions: List<QuizSessionQuestionEntity> = emptyList()
@@ -296,6 +299,7 @@ class MainActivity : AppCompatActivity() {
         tvHomeDetails = findViewById(R.id.tv_home_details)
         btnStartQuiz = findViewById(R.id.btn_start_quiz)
         btnOpenApps = findViewById(R.id.btn_open_apps)
+        btnSubjectCycle = findViewById(R.id.btn_subject_cycle)
         btnGradeCycle = findViewById(R.id.btn_grade_cycle)
         btnParentControls = findViewById(R.id.btn_parent_controls)
 
@@ -347,6 +351,12 @@ class MainActivity : AppCompatActivity() {
         btnRefreshLicense.setOnClickListener { verifyLicenseAndRefresh() }
         btnLicenseExit.setOnClickListener {
             SystemHomeExitHelper.exitToOriginalTvHome(this, kioskController)
+        }
+        btnSubjectCycle.setOnClickListener {
+            selectedSubject = selectedSubject.next()
+            btnSubjectCycle.text = getString(R.string.subject_button_fmt, selectedSubject.displayName)
+            btnStartQuiz.text = getString(R.string.start_quiz_subject_fmt, selectedSubject.displayName)
+            refreshHomeState()
         }
         btnGradeCycle.setOnClickListener {
             selectedGrade = if (selectedGrade >= 9) 1 else selectedGrade + 1
@@ -419,6 +429,8 @@ class MainActivity : AppCompatActivity() {
                 app.contentRepository.installAndVerify()
             }
             tvModeSummary.text = contentStatus.message
+            btnSubjectCycle.text = getString(R.string.subject_button_fmt, selectedSubject.displayName)
+            btnStartQuiz.text = getString(R.string.start_quiz_subject_fmt, selectedSubject.displayName)
             btnGradeCycle.text = getString(R.string.grade_button_fmt, selectedGrade)
             verifyLicenseAndRefresh()
         }
@@ -522,6 +534,7 @@ class MainActivity : AppCompatActivity() {
             )
             val autoBoot = if (app.bootPreferences.isAutoStartEnabled()) "已开启" else "已关闭"
             tvHomeDetails.text = buildString {
+                append("当前题库: ${selectedSubject.displayName}（支持英语 / 语文 / 数学） · 当前年级: ${selectedGrade} 年级\n")
                 append("设备: ${snapshot.manufacturer} ${snapshot.model} (API ${snapshot.apiLevel}) · 设备码: ${app.licenseManager.deviceCode}\n")
                 append("授权有效期: $licenseExpiryLabel · 开机自启: $autoBoot · 默认HOME=${snapshot.isDefaultHome}\n")
                 append("运行模式: ${snapshot.controlMode.name} · 退出方式: 点击「家长管理 / 退出」或按遥控器菜单键")
@@ -535,7 +548,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun startOrResumeQuizRound() {
         lifecycleScope.launch {
-            val active = withContext(Dispatchers.IO) { app.userDatabase.quizDao().findActiveSession() }
+            val active = withContext(Dispatchers.IO) {
+                app.userDatabase.quizDao().findActiveSessionFor(selectedSubject.code, selectedGrade)
+            }
             if (active != null) {
                 activeSessionId = active.sessionId
                 sessionQuestions = withContext(Dispatchers.IO) {
@@ -551,11 +566,11 @@ class MainActivity : AppCompatActivity() {
             }
 
             val candidates = withContext(Dispatchers.IO) {
-                app.contentRepository.loadCandidatesForGrade(selectedGrade)
+                app.contentRepository.loadCandidatesForGrade(selectedGrade, selectedSubject)
             }
             val seed = System.currentTimeMillis()
             val roundRes = withContext(Dispatchers.Default) {
-                NativeQuizBridge.buildRound(selectedGrade, seed, candidates)
+                NativeQuizBridge.buildRound(selectedGrade, seed, candidates, selectedSubject)
             }
 
             when (roundRes) {
@@ -567,7 +582,7 @@ class MainActivity : AppCompatActivity() {
                         app.userDatabase.withTransaction {
                             val sid = app.userDatabase.quizDao().insertSession(
                                 QuizSessionEntity(
-                                    subjectCode = "ENGLISH",
+                                    subjectCode = selectedSubject.code,
                                     grade = selectedGrade,
                                     policyVersion = AppPolicy.CONTENT_SCHEMA_VERSION,
                                     state = "ACTIVE",
@@ -620,7 +635,8 @@ class MainActivity : AppCompatActivity() {
             lastTickSecond = -1
             questionDeadlineElapsedMs = SystemClock.elapsedRealtime() + (AppPolicy.QUESTION_TIMEOUT_SECONDS * 1_000L)
 
-            tvQuestionProgress.text = "第 ${currentQuestionIndex + 1} / ${sessionQuestions.size} 题 · ${loaded.type.code}"
+            tvQuestionProgress.text =
+                "第 ${currentQuestionIndex + 1} / ${sessionQuestions.size} 题 · ${loaded.subjectCode.displayName} · ${loaded.type.displayName}"
             tvQuestionStem.text = loaded.stem
             tvQuizFeedback.text = ""
             optionButtons.forEachIndexed { i, btn ->

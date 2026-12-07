@@ -1,16 +1,26 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "en-1.0.0-prototype",
-  "subject": "ENGLISH",
+  "contentVersion": "multi-1.4.0-en-zh-math",
+  "subject": "MULTI",
+  "subjects": [
+    "ENGLISH",
+    "CHINESE",
+    "MATH"
+  ],
+  "subjectCounts": {
+    "CHINESE": 78,
+    "ENGLISH": 416,
+    "MATH": 121
+  },
   "gradeRange": [
     1,
     9
   ],
-  "questionCount": 416,
-  "targetFullBankCount": 10600,
-  "audioCount": 86,
+  "questionCount": 615,
+  "targetFullBankCount": 30000,
+  "audioCount": 285,
   "databaseFile": "content.db",
-  "databaseSha256": "4c9bcfe4a2a1c441146b4cdf39cb07889003b1bee653a917559e9899532d8b5c",
-  "audioManifestSha256": "2d0b59eae1d04e059c091340773fcd9bbc6b39d35ce14033e9eace073b49ae12",
-  "createdAt": "2026-12-03T03:51:26Z"
+  "databaseSha256": "c71ebeeeb53b945a5d188f353adf3d7acac3f4736674972c982a896c215a2e60",
+  "audioManifestSha256": "8e32d432b79f6e11800d063ebd87c41dc3011e6634c55fbfd60b7c0dcd92fc63",
+  "createdAt": "2026-12-07T07:45:29Z"
 }

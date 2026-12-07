@@ -14,9 +14,10 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+from chinese_math_data import CHINESE_QUESTIONS, MATH_QUESTIONS
 
 SCHEMA_VERSION = 1
-CONTENT_VERSION = "en-1.0.0-prototype"
+CONTENT_VERSION = "multi-1.4.0-en-zh-math"
 
 # Rich seed vocabulary across Grades 1-9 (original self-authored definitions, IPA, phonics, examples)
 LEXICON = [
@@ -269,13 +270,13 @@ def build_database(output_dir: Path) -> dict:
         """
     )
 
-    # Seed Subjects (V1: only ENGLISH enabled; CHINESE/MATH reserved)
+    # Seed Subjects (V1.4: ENGLISH, CHINESE, and MATH all enabled)
     cur.executemany(
         "INSERT INTO Subject VALUES (?, ?, ?)",
         [
             ("ENGLISH", "英语", 1),
-            ("CHINESE", "语文（预留）", 0),
-            ("MATH", "数学（预留）", 0),
+            ("CHINESE", "语文", 1),
+            ("MATH", "数学", 1),
         ],
     )
 
@@ -286,6 +287,7 @@ def build_database(output_dir: Path) -> dict:
             (1, "人民教育出版社", "CN-NATIONAL"),
             (2, "外语教学与研究出版社", "CN-NATIONAL"),
             (3, "译林出版社", "CN-JS"),
+            (4, "北京师范大学出版社", "CN-NATIONAL"),
         ],
     )
     cur.executemany(
@@ -294,35 +296,56 @@ def build_database(output_dir: Path) -> dict:
             (1, 1, "ENGLISH", "义务教育教科书·英语（PEP 2022课标修订）", "MOE-2022", "6-3"),
             (2, 2, "ENGLISH", "义务教育教科书·英语（新标准 2022课标修订）", "MOE-2022", "6-3"),
             (3, 1, "ENGLISH", "义务教育教科书·英语（五四学制）", "MOE-2022", "5-4"),
+            (4, 1, "CHINESE", "义务教育教科书·语文（统编 2022课标修订）", "MOE-2022", "6-3"),
+            (5, 1, "MATH", "义务教育教科书·数学（人教 2022课标修订）", "MOE-2022", "6-3"),
+            (6, 4, "MATH", "义务教育教科书·数学（北师大 2022课标修订）", "MOE-2022", "6-3"),
         ],
     )
     vol_id = 1
-    unit_map: dict[tuple[int, str], int] = {}
+    unit_map: dict[tuple[str, int, str], int] = {}
     unit_id = 1
-    for grade in range(1, 10):
-        cur.execute(
-            "INSERT INTO TextbookVolume VALUES (?, ?, ?, ?, ?)",
-            (vol_id, 1, grade, "FULL", "2024"),
-        )
-        for u_no, u_tag, title in [(1, "U1", "Everyday Foundations"), (2, "U2", "Nature & School Life"), (3, "U3", "Culture & Science")]:
+    subject_series = [
+        ("ENGLISH", 1, [(1, "U1", "Everyday Foundations"), (2, "U2", "Nature & School Life"), (3, "U3", "Culture & Science")]),
+        ("CHINESE", 4, [(1, "U1", "字音与成语积累"), (2, "U2", "古诗文名句诵读"), (3, "U3", "语用与文学修辞")]),
+        ("MATH", 5, [(1, "U1", "数与运算基础"), (2, "U2", "方程与图形几何"), (3, "U3", "综合应用与推理")]),
+    ]
+    for subj_code, series_id, units in subject_series:
+        for grade in range(1, 10):
             cur.execute(
-                "INSERT INTO TextbookUnit VALUES (?, ?, ?, ?)",
-                (unit_id, vol_id, u_no, f"G{grade} Unit {u_no}: {title}"),
+                "INSERT INTO TextbookVolume VALUES (?, ?, ?, ?, ?)",
+                (vol_id, series_id, grade, "FULL", "2024"),
             )
-            unit_map[(grade, u_tag)] = unit_id
-            unit_id += 1
-        vol_id += 1
+            for u_no, u_tag, title in units:
+                cur.execute(
+                    "INSERT INTO TextbookUnit VALUES (?, ?, ?, ?)",
+                    (unit_id, vol_id, u_no, f"{subj_code} G{grade} Unit {u_no}: {title}"),
+                )
+                unit_map[(subj_code, grade, u_tag)] = unit_id
+                unit_id += 1
+            vol_id += 1
 
+    knowledge_rows = [
+        (1, "ENGLISH", "EN.LEX", "核心词汇与词义", None),
+        (2, "ENGLISH", "EN.COM", "日常交际短语", None),
+        (3, "ENGLISH", "EN.SYN", "语境选词与语法", None),
+        (4, "ENGLISH", "EN.PHON", "自然拼读与音标", None),
+        (5, "ENGLISH", "EN.POS", "词性功能识别", None),
+        (6, "CHINESE", "ZH.PINYIN", "字音辨析与多音字", None),
+        (7, "CHINESE", "ZH.IDIOM", "成语理解与语境运用", None),
+        (8, "CHINESE", "ZH.POETRY", "课标古诗文名句默写", None),
+        (9, "CHINESE", "ZH.WORD", "近义词与关联词搭配", None),
+        (10, "CHINESE", "ZH.LIT", "文学常识与修辞病句", None),
+        (11, "MATH", "MA.ARITH", "口算、四则与有理数运算", None),
+        (12, "MATH", "MA.FRAC", "分数、小数、比例与分式", None),
+        (13, "MATH", "MA.ALG", "方程、不等式与函数代数", None),
+        (14, "MATH", "MA.GEO", "平面图形、立体与几何证明", None),
+        (15, "MATH", "MA.WORD", "实际应用题与概率统计推理", None),
+    ]
     cur.executemany(
         "INSERT INTO KnowledgePoint VALUES (?, ?, ?, ?, ?)",
-        [
-            (1, "ENGLISH", "EN.LEX", "核心词汇与词义", None),
-            (2, "ENGLISH", "EN.COM", "日常交际短语", None),
-            (3, "ENGLISH", "EN.SYN", "语境选词与语法", None),
-            (4, "ENGLISH", "EN.PHON", "自然拼读与音标", None),
-            (5, "ENGLISH", "EN.POS", "词性功能识别", None),
-        ],
+        knowledge_rows,
     )
+    knowledge_id_by_code = {row[2]: row[0] for row in knowledge_rows}
 
     audio_entries: dict[str, dict] = {}
 
@@ -368,6 +391,7 @@ def build_database(output_dir: Path) -> dict:
         knowledge_id: int,
         unit_tag: str,
         distractor_meta: list[tuple[int, int, int, int, float]] | None = None,
+        subject_code: str = "ENGLISH",
     ) -> None:
         nonlocal next_qid, next_oid
         qid = next_qid
@@ -376,7 +400,7 @@ def build_database(output_dir: Path) -> dict:
             "INSERT INTO Question VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 qid,
-                "ENGLISH",
+                subject_code,
                 type_code,
                 grade_min,
                 grade_max,
@@ -395,7 +419,7 @@ def build_database(output_dir: Path) -> dict:
         mapped_grade = max(1, min(9, grade_min))
         cur.execute(
             "INSERT INTO QuestionTextbookMap VALUES (?, ?, ?, ?)",
-            (qid, unit_map[(mapped_grade, unit_tag)], "CURRICULUM_ALIGNED", 0.92),
+            (qid, unit_map[(subject_code, mapped_grade, unit_tag)], "CURRICULUM_ALIGNED", 0.92),
         )
 
         wrong_idx = 0
@@ -566,8 +590,39 @@ def build_database(output_dir: Path) -> dict:
             None,
         )
 
+    # Insert CHINESE (语文) and MATH (数学) K1-K9 question banks
+    for idx, row in enumerate(CHINESE_QUESTIONS + MATH_QUESTIONS):
+        subj, t_code, gmin, gmax, stem, correct, wrongs, explanation, spoken, k_code = row
+        lang_dir = "zh" if subj == "CHINESE" else "math"
+        aid = ensure_audio(
+            f"{lang_dir}_{t_code.lower()}_{idx + 1:03d}",
+            f"audio/{lang_dir}/{t_code.lower()}_{idx + 1:03d}.mp3",
+            "zh",
+            spoken,
+        )
+        u_tag = "U1" if gmin <= 2 else ("U2" if gmin <= 5 else "U3")
+        opts = [(correct, True, "TEXT")] + [(w, False, "TEXT") for w in wrongs]
+        add_question(
+            t_code,
+            gmin,
+            gmax,
+            min(5, max(1, gmin)),
+            stem,
+            explanation,
+            aid,
+            opts,
+            knowledge_id_by_code[k_code],
+            u_tag,
+            None,
+            subject_code=subj,
+        )
+
     conn.commit()
     total_questions = cur.execute("SELECT COUNT(*) FROM Question").fetchone()[0]
+    subject_counts = {
+        row[0]: row[1]
+        for row in cur.execute("SELECT subject_code, COUNT(*) FROM Question GROUP BY subject_code").fetchall()
+    }
     total_audio = cur.execute("SELECT COUNT(*) FROM AudioAsset").fetchone()[0]
     conn.close()
 
@@ -590,10 +645,12 @@ def build_database(output_dir: Path) -> dict:
     manifest = {
         "schemaVersion": SCHEMA_VERSION,
         "contentVersion": CONTENT_VERSION,
-        "subject": "ENGLISH",
+        "subject": "MULTI",
+        "subjects": ["ENGLISH", "CHINESE", "MATH"],
+        "subjectCounts": subject_counts,
         "gradeRange": [1, 9],
         "questionCount": total_questions,
-        "targetFullBankCount": 10600,
+        "targetFullBankCount": 30000,
         "audioCount": total_audio,
         "databaseFile": "content.db",
         "databaseSha256": sha256_file(db_path),

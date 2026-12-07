@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "en-1.0.0-prototype",
-  "count": 86,
+  "assetVersion": "multi-1.4.0-en-zh-math",
+  "count": 285,
   "assets": [
     {
       "audio_id": "en_phrase_001",
@@ -10,7 +10,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1685,
       "sha256": "e7cd034e7397f8f526992cf99c65098a18408db415f47d516692f96ce887524d",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_002",
@@ -19,7 +19,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2000,
       "sha256": "c4ccce7a3eceb22c181fc8f6eea08e9d18ceca2a99c23d6e29b02ca39e8db4c0",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_003",
@@ -28,7 +28,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1820,
       "sha256": "b93bb9e76ecfe9743bc5ff4f89df7702a9ddbb2ffc31564b1e97d46b8ac14944",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_004",
@@ -37,7 +37,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2225,
       "sha256": "abc38612e358f8f52e7f8294a248a528370f9568ea5936b475180f46b049895a",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_005",
@@ -46,7 +46,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1865,
       "sha256": "d7a8847491d35d33a38412dd7025d398ed4f72389d3ed3b93aac3a6b0efff41d",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_006",
@@ -55,7 +55,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1865,
       "sha256": "f3e5c58fd961da5b6d8a1aa5118f3873b7aeefef3690f223b0b525df9287073a",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_007",
@@ -64,7 +64,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1910,
       "sha256": "4da89e1fbadca992f6897ff4ae25dd6e5c2678c24dad8d4a429bbc95d2db1560",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_008",
@@ -73,7 +73,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2180,
       "sha256": "35ed3863a2f4219a07a9c71c3f2095623ca5416cba1b01f52bd5558e71f1fe6e",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_009",
@@ -82,7 +82,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2045,
       "sha256": "50519484f4a262b267ef0f189249de30e49de5ad23f4da29f7f67211863c1976",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_010",
@@ -91,7 +91,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2000,
       "sha256": "c08ea92486075763dcbdf65322458959725e57306b7620ba912c52850cfff487",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_011",
@@ -100,7 +100,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2360,
       "sha256": "c8bad1af1c04e81f51b3294d70fb283b473979237924e60fb3fa8f9daa02f87a",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_012",
@@ -109,7 +109,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2495,
       "sha256": "7404b68581cdc5b6302f0d0254343c9fd298d3fc7dbfaf047cf582a830b95e91",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_013",
@@ -118,7 +118,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2135,
       "sha256": "29e1529312c388d2c5e8b67825e2897616f0405d0fd1f9559480c08fd95fc97c",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_014",
@@ -127,7 +127,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2090,
       "sha256": "a04853ca584c9a6ec3f89a18e60078a72e9378f7a38b9840ddd3032e8fb24522",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_015",
@@ -136,7 +136,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1775,
       "sha256": "248cbdbc55b9fbb5326365bd3aa050a68937377984955c380ab9855a95354263",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_016",
@@ -145,7 +145,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2540,
       "sha256": "45d2c06561e317f5b4aa6d4b67f237b78811b5d5e07ac1318c760e5a4ff30bfe",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_017",
@@ -154,7 +154,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2180,
       "sha256": "1f113999c94ddb1754544abf0b0503113865970c34b27a57e0086bf338ff59b1",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_018",
@@ -163,7 +163,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1910,
       "sha256": "d625c9dc59633335e703f830f0259ab07206fe259143bb69c29da29b08a6c435",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_019",
@@ -172,7 +172,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 2090,
       "sha256": "bbd33ad1497ad324427575d2626a1d48f76d97d468d5e1415f63f3cc854a4314",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_phrase_020",
@@ -181,7 +181,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1910,
       "sha256": "cd5c1ae91bd730d3c79db66f2452efcbb4570a7f564e12ae18705b0fbbbee7c4",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_accept",
@@ -190,7 +190,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "e09196a4485a7f23f3bb351fbe4f45cda327def62af4494b94408546e0c80100",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_achieve",
@@ -199,7 +199,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "db83ea75d0685eb0aa115beb4172f2fb7dd2b74f4339468d824197e55652923e",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_animal",
@@ -208,7 +208,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "887d694dd001948df78995f4986936bc53761948fc5a133f753fe0eb73ec82e9",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_ant",
@@ -217,7 +217,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1235,
       "sha256": "9716ef99474eb81f49c3db7950fb9b3596342838997e92bd834739a0c281bd93",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_apple",
@@ -226,7 +226,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "c387d144b3b7616f47aa1119b5f836560a302ef06569dd05407d4025245d1c71",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_autumn",
@@ -235,7 +235,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "0fb0e184e78d465fd9146debc8325b96a89e60c4134f1977984ccbd057af6733",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_balance",
@@ -244,7 +244,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "e13762f2398a1677c655b3c30d142f137f01bdb89d61d65c7d127da62e958601",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_believe",
@@ -253,7 +253,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "b2d257c7329ad38c964888eebc583ce7261dfbdc177b9db80c4dfecc97c9d3d5",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_bird",
@@ -262,7 +262,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1280,
       "sha256": "5fb4f37f50f41888ac5cc677de6f6cacb959cba0885cb85c673fd47cf7c8025a",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_book",
@@ -271,7 +271,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1280,
       "sha256": "871bb4ec817244352a4a36e3df2c6289bf0ae9fc854a8720c4e2357c129d4928",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_brave",
@@ -280,7 +280,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "eb8acf0815de5cc378ff863ee9d163059abdad889c748e3cec69e805039e64b0",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_bridge",
@@ -289,7 +289,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "0d519c34e15b7b68b9715aec97094e857cede7a543c43791b03da3ddcca7be1c",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_bright",
@@ -298,7 +298,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "984ea767194842f6f89adf807ef2ad7da713d9506d5eb17452bd4d760caff9b2",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_build",
@@ -307,7 +307,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "0b2c1d874c6138b03bf654928e50b5449a6112c409db715118b64450ec1baa75",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_careful",
@@ -316,7 +316,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "6d9cf7446b153fc88dff85de584a9fae995fc451808c05921e8dd9c6c81d944f",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_carefully",
@@ -325,7 +325,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1505,
       "sha256": "b99eb6ea061935f88ad2628d07b7fda319393d426c27ed5bb4570ad3b84530d5",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_cat",
@@ -334,7 +334,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1235,
       "sha256": "b59341e86fc7859db81406689e448bee5f659661cf74353f86e97d3c6f694395",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_choose",
@@ -343,7 +343,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "ae2fc6e7da8a8ec18f3fc84f23af590552928e9477784b1f11abb7c9848ac248",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_clearly",
@@ -352,7 +352,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "a673e5de7f38748a95e23163417e7d1713543f0bc0c7d757d9ad8bb5bc605053",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_cloud",
@@ -361,7 +361,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "49aac2dbdc170647eb0d93982cc6f00873839481aa48f13650d10e498b879924",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_create",
@@ -370,7 +370,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "b2665ecfd3e58a880896d25648ea3c11b31619caf2b63f8a65c1b6541aab5697",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_culture",
@@ -379,7 +379,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "e0de0fdf8ee274179604c5ff32c7e95bc7e56c3408683d3377fe1bf55fcac654",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_cup",
@@ -388,7 +388,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1235,
       "sha256": "29b8123a2867b7ca679e4cd77b4af3124a87422a59fb37c4f05af4fceedd9cba",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_curious",
@@ -397,7 +397,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "b0937f52629e1f0d14c8a18eee87d2424681ab1c178fa8440a1f0b7a71312029",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_decision",
@@ -406,7 +406,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1460,
       "sha256": "00c34d0b1e59e0daed57ee27d73426d24263d95422b9e36e58ac90ce30571991",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_desk",
@@ -415,7 +415,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1280,
       "sha256": "5716c016c4a633bc21289d309ebcd5ce46b116165d44b06d7c511330091d9714",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_discover",
@@ -424,7 +424,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1460,
       "sha256": "0aa860c2626dd75bcbe8304874014354faddac4a801d533b0ccfef002be11223",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_dog",
@@ -433,7 +433,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1235,
       "sha256": "9dc976e8b73f8a27325668c776e59ffedd17f39c3f6b176804c5310524a90f77",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_dream",
@@ -442,7 +442,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "f7ab5b38988d0773dc3d1f385c86d1f7cb67a222a710d94beda4da664c1a80ad",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_energy",
@@ -451,7 +451,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "1d3311ad99794b3f05fe93424bb64b8631722cceebc8254f13ef3b3347321fc9",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_environment",
@@ -460,7 +460,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1595,
       "sha256": "cf100fd3e91df1cd2aa20f7752d7ec515690522bd09cdad08d959cd79e2e6847",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_explain",
@@ -469,7 +469,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "188ef01b711a09748c316e1ec795e10296b06351f2ccb74f34aa32eab4283733",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_flower",
@@ -478,7 +478,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "569ad24cbb8788346342a3405b432e25bfea41a193d3246ffb941f11bc3eb96b",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_forest",
@@ -487,7 +487,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "54da083cdf18f3877b2aef1ae4f39d2c6a4ee4269f5d83b18ff980604982887a",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_future",
@@ -496,7 +496,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "e415d85b862e63997f9371ded370f520b227214069068d2b3d4f0d1365b7c4fa",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_garden",
@@ -505,7 +505,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "4cdac887b3b1cf4e0443bda7c9235a19604c60c7f6a3977f3df7b580b15f7bfd",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_habit",
@@ -514,7 +514,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "7d1382e2f74ffdd18fdc59d11eba0da40f49a95c3bb0771e0afe17b816430da4",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_happy",
@@ -523,7 +523,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "e597e30bf4db462ee5c61f59f47078278a2b9696d8f2d8ad84806d2400041bdf",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_history",
@@ -532,7 +532,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "49d916658af4aa06b2a2e45cc4de2b413710b16e839ccc40870592e35d86fcee",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_island",
@@ -541,7 +541,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "0c9a3fe90c6c817e6a7058a698a921890e703ea205f3e9d54d159354767a4d72",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_journey",
@@ -550,7 +550,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "99945cd00826eea2ebed824713a97b425d02db566854287231be85c4800d5474",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_jump",
@@ -559,7 +559,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1280,
       "sha256": "2ba050c475d8b18987f0fbe0574918dee3a8e8e6c8ce74796348cd7a2bda2546",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_kind",
@@ -568,7 +568,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1280,
       "sha256": "fd1ef254d1343b92b2c235a1fce806631128150e3e48fcbc170e35bff5261f7f",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_knowledge",
@@ -577,7 +577,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1505,
       "sha256": "703c8a99c3a3a1f9c6301a75238ec139b7910d3611cb82ca63df7cfac52dff48",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_library",
@@ -586,7 +586,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "1a82a53fda78852c1032b73f102a67634659a45a1ef71fd646f2f14b15f4adac",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_listen",
@@ -595,7 +595,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "5dae30b1912466300ef2389f591546228db08443354dfd1c4d78224455a46403",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_memory",
@@ -604,7 +604,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "e0394071d54cee22cd1a39e46174d51ce5d8096f20d2c76da7b50a7cb02761f7",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_mountain",
@@ -613,7 +613,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1460,
       "sha256": "87c01e14ae482bc88e8d6fe9f22e0b54927cc2b0ed2fababe0d44a7fb6940054",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_ocean",
@@ -622,7 +622,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "5c78a66e10de83ddf570a167c785ca31a4ee3283bbb307ec2d117f69c986260f",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_patient",
@@ -631,7 +631,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "b9bf913d4174793aec2d0d1631ffad9b725d4e65968c1426f0c35e1efdd45ac2",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_planet",
@@ -640,7 +640,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "7b91b10bd0d28b02aca2c8dfdaf28dbddeb8bffe742ed2f12c18d60a187d7da1",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_protect",
@@ -649,7 +649,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "892e8418136a39fc96545a285f99f7449f679dac5bfd24016c3d95bba62ed8c1",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_quickly",
@@ -658,7 +658,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "f075fff70368518507ad5a92a3ca2b9a5ad6579e55d902326493076eb5740136",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_quiet",
@@ -667,7 +667,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "d51fc7dce981371416c6851e7351d6aa25bd2779480f851ae88ef6638061aa3c",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_read",
@@ -676,7 +676,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1280,
       "sha256": "523e8172f396962191737994b30f95ad291191dca010c9183968359fee018beb",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_river",
@@ -685,7 +685,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "0cad1ac6366e1fc857e2ac66c3f951e68d62a7858e5d3caa72a47a422d1256a2",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_run",
@@ -694,7 +694,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1235,
       "sha256": "f577d4077d98f8f97f0bb9b569f1c853aec92d7a1e364cae9d3be77029982e38",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_science",
@@ -703,7 +703,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "99d2755ad7cbe7733a711a14f1c10109ab02b528a75d0ffa96dccb59952f7f13",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_share",
@@ -712,7 +712,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "9b86c41425a24ca668e8c0866c5df8db62a336a52177cdc8b95266a1c6284b62",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_slowly",
@@ -721,7 +721,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "61a5d0f3ed06ad3f3a72696fff75c6f7601b840d550b957e6b1edba54e88eb0e",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_smile",
@@ -730,7 +730,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "749b1d4311022caeb6c1b977027a258885c19c8dcb147de7ab2dd9f1e97d6623",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_star",
@@ -739,7 +739,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1280,
       "sha256": "55d7678b6268eb606ea49928366fa8b33621dddc390c1516bd39446a77fd99e6",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_study",
@@ -748,7 +748,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1325,
       "sha256": "cfd0ef7cbdf805c2aea36395d2c9dbadd2efea19075342fdd18931e95be2549a",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_sun",
@@ -757,7 +757,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1235,
       "sha256": "bebb9807d94650ebb839f1e9a0a14e54af0648385d92c61c8ae712b21e5d0490",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_teacher",
@@ -766,7 +766,7 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1415,
       "sha256": "93981288d74c7a309e3f46d60f71253e8789d7482152db9c68575063d26acbf6",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
     },
     {
       "audio_id": "en_word_window",
@@ -775,7 +775,1798 @@
       "voice_name": "AvaNeural",
       "duration_ms": 1370,
       "sha256": "5747e8fafb69ff4bf6d022201a44757d5b1c252d82c51005b689e33b76034c87",
-      "asset_version": "en-1.0.0-prototype"
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_079",
+      "relative_path": "audio/math/math_arithmetic_079.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "9f4012f51bcb49f34d389ec617fbd9299dfaf5ab7169bc604a72dc0d62e47125",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_080",
+      "relative_path": "audio/math/math_arithmetic_080.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "71d151533c3b337461ef274fd499c5a9afee3754bea7edd7b1d2a8dee13bf962",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_081",
+      "relative_path": "audio/math/math_arithmetic_081.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1460,
+      "sha256": "f9906d044d7616feebd11478ea0ea819cee82f49c679812c3bb67626a27f0587",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_082",
+      "relative_path": "audio/math/math_arithmetic_082.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1460,
+      "sha256": "4fa392b09ae7f50267cd9aeb62f1c7d0cecb247efac07090b09e6e15fe634f20",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_083",
+      "relative_path": "audio/math/math_arithmetic_083.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1505,
+      "sha256": "4ff095164adbebfc9c2242f8ba543b104e72188b3b79dee94821bded901ace3f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_084",
+      "relative_path": "audio/math/math_arithmetic_084.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1505,
+      "sha256": "72a5d638442a2f92f2f843c6513d5b2be7e153b14a32f786bb73f4ca274636e4",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_085",
+      "relative_path": "audio/math/math_arithmetic_085.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1505,
+      "sha256": "17551f3d9407c7e87779ca63fce39b1ee0a605ee0e93d838fcd99ed83ec55d82",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_086",
+      "relative_path": "audio/math/math_arithmetic_086.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1505,
+      "sha256": "b9d7a927ce6e04bbf7617fa0ddb2674fe3f93b154cdfd42c1e0dc93802e84d04",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_087",
+      "relative_path": "audio/math/math_arithmetic_087.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "325c3a938c5bd6964df9521e180dc6c7b5b101ad6f25b6de59a394d2aeddb6e4",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_088",
+      "relative_path": "audio/math/math_arithmetic_088.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "511b9632be1e11c055ff0199dc70394b9fe0ac3d410f40a0c08edbad3333fd99",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_089",
+      "relative_path": "audio/math/math_arithmetic_089.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "48c3fe4b7174e3fcc2c2c189aeef773b49bb00a63853b74df2a22ebfe1b4fd2f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_090",
+      "relative_path": "audio/math/math_arithmetic_090.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "d0815263532394169a8107b6a730446d63df5f7a45075c79f00d5b60797ab6c0",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_091",
+      "relative_path": "audio/math/math_arithmetic_091.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1505,
+      "sha256": "654a9a0863742884994fb85c61873cb73d8d60e848bd4ca7fab91f49705dd99d",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_092",
+      "relative_path": "audio/math/math_arithmetic_092.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1505,
+      "sha256": "4803297d2f606f9725e793539c7bddf5bee32a66406cb319d51ab03579f4d87d",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_093",
+      "relative_path": "audio/math/math_arithmetic_093.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1505,
+      "sha256": "097ed71cd5b74ccb4d8a69954513eb3f19b204b656541b135d9e8029ea84c7ec",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_094",
+      "relative_path": "audio/math/math_arithmetic_094.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1640,
+      "sha256": "8ac4e9b5dd42e448e741e07f1c9ea632bec0758598f497a5b004dcbd93fdd6cd",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_095",
+      "relative_path": "audio/math/math_arithmetic_095.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "304a39833094e5a88d879f9eb5565f830ed01c57287d9b77a04732faff4a8ea2",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_096",
+      "relative_path": "audio/math/math_arithmetic_096.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "6b73d38900ac1e130a20b38a9d521d192a4f333deb025469edf8eff2d3d3c578",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_097",
+      "relative_path": "audio/math/math_arithmetic_097.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "875ca80f13708bb044771d9c1c9f16190ebf4b6a65e8d5545a480d2c4d0c2953",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_098",
+      "relative_path": "audio/math/math_arithmetic_098.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "992a7a9a3dc1ec85d0dfec5a4e1ebe763ae4e981d3fc55b98ad91de0f589cd4a",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_099",
+      "relative_path": "audio/math/math_arithmetic_099.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "8aaa191d0b6623ca0f031c28c94a96b7b6f3c584e1fb98b2b0f50317adfda229",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_100",
+      "relative_path": "audio/math/math_arithmetic_100.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "62c5c403a20a78a7a58f3d020c35cdd7295e583435b8678874eaee67dd67ef39",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_101",
+      "relative_path": "audio/math/math_arithmetic_101.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "3ccd9d4ce82fa922523d0406b1595796f1b94f254b95f5e1ddcc4aa1226fd6ab",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_102",
+      "relative_path": "audio/math/math_arithmetic_102.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "4de7fe1e2ec1c550e2d1a4edb47b84af2f50502f4d00ba5747df45d0b36e3542",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_103",
+      "relative_path": "audio/math/math_arithmetic_103.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "12a61b15c1302d7f1469562055ab2b6a97fd6b3fc6ac90f2eab87af9c5fcbfa8",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_104",
+      "relative_path": "audio/math/math_arithmetic_104.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "6039239466f9717c69b6f658e16b7407db498d775e1f83438a223bc82ce5388f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_105",
+      "relative_path": "audio/math/math_arithmetic_105.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "0b45c986b99a35eb4be288576dc5ca95a3336566b4c049990123207f9d603d28",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_106",
+      "relative_path": "audio/math/math_arithmetic_106.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "fde269922ae90584eb457c54f0ba13fe58c5c19f47cf7dcc78f2e47fcf5890f3",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_107",
+      "relative_path": "audio/math/math_arithmetic_107.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "68a616230ae240d016af106e778828576242514ac1e831e8052971580cb4583b",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_108",
+      "relative_path": "audio/math/math_arithmetic_108.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "07880f2f07be4a3b8060fd96ef84338425767c8e237e2f488f82c06b0f13b681",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_109",
+      "relative_path": "audio/math/math_arithmetic_109.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "1f05f349467efd910358a192df39d4aecb5310a5081b61e924ed9725c72bdee2",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_110",
+      "relative_path": "audio/math/math_arithmetic_110.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "dfc183d6268f3c28b84bd1eb01ffe566337c382fc03629597191b9266cd6c0ab",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_111",
+      "relative_path": "audio/math/math_arithmetic_111.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "7d08538fb3c5e40fd11beed4691049fd35447de5420c4f41164b6d4692a8fe21",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_112",
+      "relative_path": "audio/math/math_arithmetic_112.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "d91d66b1cff72512ee3e89b40c8dc23ea0f8dbce59fdee78adc19a994330cb85",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_113",
+      "relative_path": "audio/math/math_arithmetic_113.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "09774d01594e7e95ca8f4d9a8a8fe0003e49cebceb053586a60a0d406cd3db78",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_arithmetic_114",
+      "relative_path": "audio/math/math_arithmetic_114.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "5b716edaf9ad047045ab6a8ebc5a91c6316b82969793e7b894e60d623921e7fb",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_131",
+      "relative_path": "audio/math/math_equation_131.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "2d863399dda2cd6a79efc31ae3b8a90dfb1ef3db5636d613fa85a83b207699b5",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_132",
+      "relative_path": "audio/math/math_equation_132.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "f74adb78e4f322660383e97e26336d8edb8e08451b27ee6a40a9fe675edf71c0",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_133",
+      "relative_path": "audio/math/math_equation_133.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "0bd02dd92a7c24e3c979e2799583c9eaaec84ac2265df3b1dcc8d88d19a7d757",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_134",
+      "relative_path": "audio/math/math_equation_134.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "1d2b0b4f674cd6e205e20ef93d49a0877abea190ddd7fb21f81602324cf9a8f5",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_135",
+      "relative_path": "audio/math/math_equation_135.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "1d2b0b4f674cd6e205e20ef93d49a0877abea190ddd7fb21f81602324cf9a8f5",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_136",
+      "relative_path": "audio/math/math_equation_136.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "93a64440b277c7ae5fe58e6c63baba7a8c240cb1d757fefb648cd13189d79b6c",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_137",
+      "relative_path": "audio/math/math_equation_137.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "60c9998e82c9c112ae74dc6353ac41ba407445c912afaff6a97e3c111024cd81",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_138",
+      "relative_path": "audio/math/math_equation_138.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "60c9998e82c9c112ae74dc6353ac41ba407445c912afaff6a97e3c111024cd81",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_139",
+      "relative_path": "audio/math/math_equation_139.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "bd428d9caeaa892b79435f099d613e0c459e7e626e0786f935198c97656a8dab",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_140",
+      "relative_path": "audio/math/math_equation_140.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "9dd83f050f9b2e9aee876875232c631a94b2f54fa9a8024b48a8fdbdee81b97d",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_141",
+      "relative_path": "audio/math/math_equation_141.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "5845bdbbce5a03852555cdca21caec5fb94a99bec435d1d27d6299effdc12a38",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_142",
+      "relative_path": "audio/math/math_equation_142.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "f5073bba0bdf0ad6fc2887481cb7f3863b2b62254dc8320f1cec10efb27b34a1",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_143",
+      "relative_path": "audio/math/math_equation_143.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "6a970fc3a47c3e8b284bcbe3bbc507b38fb52c7c5c9674512014eb0c9155e45d",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_144",
+      "relative_path": "audio/math/math_equation_144.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "5c56d0d1d507437481f1cad2914a10b6f9158fbe3758ae0c5fb52da551e8bd52",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_145",
+      "relative_path": "audio/math/math_equation_145.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "b3d3b7452ddbf514d3e01dc7a4c5dd7c094e1eaca8af09fed8e8aaaaa650c0c4",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_146",
+      "relative_path": "audio/math/math_equation_146.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "fb22b26c6562acc67af7de1318bc9b864cb88fe5e93b737533af5bc8cf9c8ed3",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_147",
+      "relative_path": "audio/math/math_equation_147.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "5b6c7cf7d71294ec5c170dfb6cb22b75bbc3f3624f891de03d07bcc33d735397",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_148",
+      "relative_path": "audio/math/math_equation_148.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "717c93246d92152e39c137ab55cd0e0b31592d987c2dd6b6eb6d38abf56c8d7a",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_149",
+      "relative_path": "audio/math/math_equation_149.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "091a1a651b810368cd1bf68cfc262d59c8526b8a102c9598215d07e1ba76a97f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_150",
+      "relative_path": "audio/math/math_equation_150.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "1f078b47909a6da04835eee5a5457a9327b534eef173da493a5ccb648ef72ad5",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_equation_151",
+      "relative_path": "audio/math/math_equation_151.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "9ddcc8fcb26a289d714dfc3677b7d476e6802af0e87ddfcfaf1d756278a47ec5",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_115",
+      "relative_path": "audio/math/math_fraction_ratio_115.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "26b643d774f7e5bf92d7d3b2f8f44bec79a1d93fd7e7e1dfc7a4e3db26ec61dd",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_116",
+      "relative_path": "audio/math/math_fraction_ratio_116.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "18cfad7e7c1ba7c0839e6424cfab54bd7a9ba1e60854f81ce049765e2101261a",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_117",
+      "relative_path": "audio/math/math_fraction_ratio_117.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "710b20e7ec9aa6106d616e27cde4c378643aef060fc6df5c86f6743a2f8f5ae6",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_118",
+      "relative_path": "audio/math/math_fraction_ratio_118.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "c9c661523e88086e33926daa115f0a72d964d9a81c40ad2a837e7e380a73ed52",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_119",
+      "relative_path": "audio/math/math_fraction_ratio_119.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "381758b10036cfceb965880a14f41a267e9059ccf605a8194e6101b5cb4989f9",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_120",
+      "relative_path": "audio/math/math_fraction_ratio_120.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1235,
+      "sha256": "841e90db925047f401a704a14e62b1ff34b6bce20d8bfabe5f8003df52ec2637",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_121",
+      "relative_path": "audio/math/math_fraction_ratio_121.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "8df76dcf8bb0190388a74f2e37dc389ef62678af572ed78f84e768efc0b444c6",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_122",
+      "relative_path": "audio/math/math_fraction_ratio_122.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "af76ba09faf6764c4fd4e8f68ab00195bea64eeb8f4990559d2ec630c4c1ff31",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_123",
+      "relative_path": "audio/math/math_fraction_ratio_123.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1235,
+      "sha256": "22b159d8f6aca69ef8e2a86c80737e6c8c3b3e4326ed2bda7dd4488e42bee8a9",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_124",
+      "relative_path": "audio/math/math_fraction_ratio_124.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "7ec1a1de71097e5545160143a28f17a54dd7a720ca54d8e8ded71d7750402a67",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_125",
+      "relative_path": "audio/math/math_fraction_ratio_125.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "92aa658c9925b776ccf069f999268f4a371e23106a91c3758d3db513753ba655",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_126",
+      "relative_path": "audio/math/math_fraction_ratio_126.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "29ffb8674d375bbb959f126a88497a1d273e9056903a98df781d03841d60aeff",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_127",
+      "relative_path": "audio/math/math_fraction_ratio_127.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "154a809c0a1098e8a5b93e1783b28da1e1a2d28ad5f3b12eac87e830f866e9e9",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_128",
+      "relative_path": "audio/math/math_fraction_ratio_128.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "67edf4ceb18c63c02658d8839be7e4a7a813da3fe7120e8e0a4a3f383c34b802",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_129",
+      "relative_path": "audio/math/math_fraction_ratio_129.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "a22247d06b80bf07870e04dd4d2b5d1899098d351d44c27144d7ef24c7104d3b",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_fraction_ratio_130",
+      "relative_path": "audio/math/math_fraction_ratio_130.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "62606c558ae6ebbae06817f112a138fffd9d1a2ab4cf93c65356434f326278db",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_152",
+      "relative_path": "audio/math/math_geometry_152.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "b206a41c1c866df9399b9c82d8abef4b0b4950586c4fc0de03745dfd2b9d7ca2",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_153",
+      "relative_path": "audio/math/math_geometry_153.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "2c68c18c21fb39964ac7b38446ac8849006f70b0527b4de11af582974ca36da1",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_154",
+      "relative_path": "audio/math/math_geometry_154.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "640a3b2dd906f3996cc4150731f58aea98e888d633c5539c617242266721fa73",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_155",
+      "relative_path": "audio/math/math_geometry_155.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "ef3aee67ab68731438f99a08703e6dff508a48baa0b2b618381d78d4e9cc226b",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_156",
+      "relative_path": "audio/math/math_geometry_156.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "6e9b3d3624eac7a6c81fe79ea75a5a046f82abe51de96677183377993e1c7d50",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_157",
+      "relative_path": "audio/math/math_geometry_157.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1235,
+      "sha256": "eff48230c74b9fc145ca68c8b38020a2911b25e679074f46edba4c806785a95d",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_158",
+      "relative_path": "audio/math/math_geometry_158.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "6e096f01d2e7f2f7be077dcfc65711782f105efcc59186c49924a51801d349e9",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_159",
+      "relative_path": "audio/math/math_geometry_159.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "cc2f3548d17ff2490e0af0a1b222d5275ee6c089daef0156ddb24f5a34d43ba0",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_160",
+      "relative_path": "audio/math/math_geometry_160.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "cc85e408a2698a5ef73fc10656855066727d61bb16c340df3529f5bd433c4f2f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_161",
+      "relative_path": "audio/math/math_geometry_161.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "754b82e2ee840a508bc5b8a8a75e200efdc474262a9a2d95a09bf6776eda1fce",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_162",
+      "relative_path": "audio/math/math_geometry_162.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "d0f06055a1fbc02b91405703d3f5a11a73996d4fb069d614f730be85c3b90540",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_163",
+      "relative_path": "audio/math/math_geometry_163.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "69215ca117e3cfddc445738b1f6b8bee464e21b8de4b0af60862310b23352401",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_164",
+      "relative_path": "audio/math/math_geometry_164.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "7d9259d8cffa92b6ad01c4b06708677895f70eb82e8fe7e8b876194be50f309d",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_165",
+      "relative_path": "audio/math/math_geometry_165.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "3c43de62738918ab9cddf30a483534599fd7fe1c46eef319b42586a5c2ac08d3",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_166",
+      "relative_path": "audio/math/math_geometry_166.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "16dbab1290cf18e5615ce418ecd1ce3ef8e9bfe535de601390e5786c1d8d4c94",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_167",
+      "relative_path": "audio/math/math_geometry_167.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "3df66ff74b131ce40bfac51b66285ecab7f847cd3fa9fc1ae4f6f906a5c85854",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_168",
+      "relative_path": "audio/math/math_geometry_168.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "3ba18aa97227049ac21d9d59cf1915747e08ff3d0fe4a9d61d7dcc1b14f35c46",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_169",
+      "relative_path": "audio/math/math_geometry_169.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "300290fb502c1d16842d574bf14f8ecba4401332710238a1ced39590caf2b25a",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_170",
+      "relative_path": "audio/math/math_geometry_170.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "8b2ae625bcbe29effcb77acb49b75c78a9f61cacc476c1bb67cd5e86860aac65",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_171",
+      "relative_path": "audio/math/math_geometry_171.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "c14d2ff008c500a6c2da499fb1156d521b5f54915b05e7fa035b3b9440b028ad",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_172",
+      "relative_path": "audio/math/math_geometry_172.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "ff206911697e16de1f656dfa38a67ab74f0feef5043f1d3b0b6d738426db859e",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_173",
+      "relative_path": "audio/math/math_geometry_173.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1505,
+      "sha256": "fc4bdbc67ac558a0db039a088cd5d3a71eda76e958b74be15db40b09c6b6964f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_174",
+      "relative_path": "audio/math/math_geometry_174.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "919bb9c8a51e53aeb37910ffcc6cf48e7bd5811357dbf016fdf4f608611c8aeb",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_geometry_175",
+      "relative_path": "audio/math/math_geometry_175.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "f28e98ab599792f4c23e562ce1a9974c405af1e256d96ae13dd0613268eeb581",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_176",
+      "relative_path": "audio/math/math_word_problem_176.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "30f81ee235ad66fc4346f95346d65fc0959b965d1a89416b1a5875ac9000262d",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_177",
+      "relative_path": "audio/math/math_word_problem_177.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "d561afc73e45457e02579c2bd5171296f588a0d109ead7843cef39981cd12cae",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_178",
+      "relative_path": "audio/math/math_word_problem_178.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "b1f61c8bf7c8a75b443fc1adb6d7050673858f306aba5ba8e6d5fba42efd6669",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_179",
+      "relative_path": "audio/math/math_word_problem_179.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "a8fac98145a5be779c29a29dcd853df45bb51169d34751e4d492132ac2a196ed",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_180",
+      "relative_path": "audio/math/math_word_problem_180.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "b9e6eac84275068c14f4f0acb8e87c9c260094ceb70f721d06609b8ece77d4d0",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_181",
+      "relative_path": "audio/math/math_word_problem_181.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "5639440b5da1eab25c4611605cf8c978dc0afcfbf1559725463f49cf5bb1c9bd",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_182",
+      "relative_path": "audio/math/math_word_problem_182.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "dc08a555484bb264120871a296058da246f7f92b9e793c1a478ef585f689ece2",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_183",
+      "relative_path": "audio/math/math_word_problem_183.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "b1934a321968b05eeab88c0bec0d8de3e65a09a176b2eb349099c380bac893a5",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_184",
+      "relative_path": "audio/math/math_word_problem_184.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "25741320c92a2c2db1b54933b2337dd36bab3b0d697d086b5204927febf9f174",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_185",
+      "relative_path": "audio/math/math_word_problem_185.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "5c8a6123ef6364749b4de68484f3e3b2da987fc28d1e8e772ce8999eed99f137",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_186",
+      "relative_path": "audio/math/math_word_problem_186.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "8efbf770a720b9fc15c7869551e589a979986db725a83f16145ccb85f973b11a",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_187",
+      "relative_path": "audio/math/math_word_problem_187.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "4db17f685633db3c7ca803afffd6b4a9c166d8c25bff7124a28951a50618d971",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_188",
+      "relative_path": "audio/math/math_word_problem_188.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "d6f08000d4c820f8d01d81a626faca5b0325794e614721e863c37cd4466fc658",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_189",
+      "relative_path": "audio/math/math_word_problem_189.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "fcecacd9696d80aa99316cfc86e4f3d3e3ace75540d54e85ffa573b4105ae291",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_190",
+      "relative_path": "audio/math/math_word_problem_190.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "ed77562c2bb2b49a9868cece9950d2d8ad62f8551e881f9f16e887a9b1776dee",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_191",
+      "relative_path": "audio/math/math_word_problem_191.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "ffde5ea13be3be51b1566242eb7555c38342c14855b6cadb2d9ac4f9f2f2f934",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_192",
+      "relative_path": "audio/math/math_word_problem_192.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "cef521e0bdd43c3761c3a5f3af34645b7769c4bf99c8e147165f200a7f6abd7d",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_193",
+      "relative_path": "audio/math/math_word_problem_193.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "aabf538817e852efbf2a464d1f267f4b425a23e656cf5352e4be4c0b448d0322",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_194",
+      "relative_path": "audio/math/math_word_problem_194.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "0f6a3bcc96d70164a0f1fb7dfa33ec5d77a6059fc607a5b722580f243e2253a3",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_195",
+      "relative_path": "audio/math/math_word_problem_195.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "b8ed9e48f391798337d81ee9f395b7177cfa0b2044f0c2afb18b3d1694bde990",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_196",
+      "relative_path": "audio/math/math_word_problem_196.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "bcfd01cf81326e46bf08d7ba7eaccf57ad42d838e3d1d15ff688e0ae4024e02a",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_197",
+      "relative_path": "audio/math/math_word_problem_197.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "e5c58a37599a572d51f82f82a5c22d5a9c672c34da389196273f58330873ee54",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_198",
+      "relative_path": "audio/math/math_word_problem_198.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "9be7663f8b803db51e57fec631592c6ecd5245857b9f5eef19fa11dd47fc9e46",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "math_math_word_problem_199",
+      "relative_path": "audio/math/math_word_problem_199.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "1309d9a2306c0a6d3a45761673ac83c7c72df016d6364750479e8291d43d0ccb",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_021",
+      "relative_path": "audio/zh/cn_idiom_021.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "9860f2e0f42a620a08da7e1aa93706082182e908f9a023cc66500526ad1ffa6b",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_022",
+      "relative_path": "audio/zh/cn_idiom_022.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "0d8de4a1899f7d2f343f9d8b81287e0fceeaf31bacc914806e3fe55328fadbc5",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_023",
+      "relative_path": "audio/zh/cn_idiom_023.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "2964583c6b289c54adc83f06bf61aa35d13f38ade88d4730b99209bfc4fb5b82",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_024",
+      "relative_path": "audio/zh/cn_idiom_024.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "c809bf0e2fb6e3ac566bb5cbc2567fbb646fe1cb17bb5550979eb3837940aec6",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_025",
+      "relative_path": "audio/zh/cn_idiom_025.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "16383d4b56f1ca45092cd0c1d10776caee0bd76e8f4de9894b8016f827f4439c",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_026",
+      "relative_path": "audio/zh/cn_idiom_026.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "c41b5ba3c200ab26f652263ba4132ea61f9f30d3192f6594c28ae0493eba7e6b",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_027",
+      "relative_path": "audio/zh/cn_idiom_027.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "86dbe83862e914dbfb91722dc8742bb84f6c6316f85cacef9a840d8b1a063c5c",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_028",
+      "relative_path": "audio/zh/cn_idiom_028.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "3357296acf68a022ecd598c44ef7af017e6c76204cfe00ef4923d329c30f49f0",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_029",
+      "relative_path": "audio/zh/cn_idiom_029.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "f2cdf466c94c0e0f02dbed43758b541cdc0b8dc25804ba4df4f55d981403a6f4",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_030",
+      "relative_path": "audio/zh/cn_idiom_030.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "df3a79b1a9bb6ba5558bd786096de143b9d02d76816565acbfd15ad6375145f3",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_031",
+      "relative_path": "audio/zh/cn_idiom_031.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "e902a86d952917ab50997e6e5ecde3d41c6b2568e9addae276ce5be92821c22e",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_032",
+      "relative_path": "audio/zh/cn_idiom_032.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "ec28e036c28fa4b32224e249af1347bd96a6489c07069ce114b25c75f2e8c5c9",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_033",
+      "relative_path": "audio/zh/cn_idiom_033.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "fe67fa8559994d408e1ef4a20f77dfbde40f2231a0db627e77e7af099a3b23f8",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_034",
+      "relative_path": "audio/zh/cn_idiom_034.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "b3ce7420fb37135124acf8930e21ead3ac3ce3dac06f967c52ef1502ab425546",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_035",
+      "relative_path": "audio/zh/cn_idiom_035.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "f8582d5e84c645bc1f3030a12023bfb79f31371009dba72ce9d8e7f08c121e45",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_idiom_036",
+      "relative_path": "audio/zh/cn_idiom_036.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "51d08afb3a5f02b0bcbbdff2d70cfdaedab13d4d01ff779f0b2fd3cf165f0c87",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_067",
+      "relative_path": "audio/zh/cn_literature_067.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "e984d9e22b6f3773e89960d52c0d4ffd63cfd979dcaae3cb7f30a6adee7bc82e",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_068",
+      "relative_path": "audio/zh/cn_literature_068.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "8e477fd36df1dc3f865e47ed1f1bfc6e6b6aea42daffe66924e0df56fc4b364a",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_069",
+      "relative_path": "audio/zh/cn_literature_069.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "1ec2fae5e5ddb06671ff8a80b4f013b2765f7d4a2578f441791f97bac0f22cdc",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_070",
+      "relative_path": "audio/zh/cn_literature_070.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "75e6386a69ba5b474d48f4f08e6db773c04e7ddb3d9a36cfacb5dadbe83566ba",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_071",
+      "relative_path": "audio/zh/cn_literature_071.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "a65e73de9af7ad0614c1bcf9648e5e3c6e91a48695569d18fd067dc29b9a4503",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_072",
+      "relative_path": "audio/zh/cn_literature_072.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "235f010a2c85cb85cb5d88e84960709d7db1fca02510a4d2c26dccd1e648d50c",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_073",
+      "relative_path": "audio/zh/cn_literature_073.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "59b2fbe95cdb38e441fbf6d8c9738b3ce57609f730bb64da4c7616c45d496cee",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_074",
+      "relative_path": "audio/zh/cn_literature_074.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "109764d2bd9147a33e148f5f8457f35c4438b223d8bab6c7a7bc6beb90543ce3",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_075",
+      "relative_path": "audio/zh/cn_literature_075.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "95b037f9424b0fc36610b6ad87a261ead25adfe2143500818ef8952355e2340a",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_076",
+      "relative_path": "audio/zh/cn_literature_076.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "876bf4eb1e8d8071ba0d206eb61ed02aa37b78fda3580f59ede81ca19f09ec64",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_077",
+      "relative_path": "audio/zh/cn_literature_077.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "1141991fce9c72824cc8680ba1ff2ab836872142de57910b1374803363506032",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_literature_078",
+      "relative_path": "audio/zh/cn_literature_078.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "c7a4287f7f30197e92abe7a45b3f7eb3a3f68d1c1831cc43f04e8cc8899aad76",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_001",
+      "relative_path": "audio/zh/cn_pinyin_001.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "39d30683a079b9e3333fa5261aad18ea030443f904c914287cd5aff682427ee2",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_002",
+      "relative_path": "audio/zh/cn_pinyin_002.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "e12bb6c141fc3ada806cb4760ab1ef62c780f2ce3e0059b74213722d0470009b",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_003",
+      "relative_path": "audio/zh/cn_pinyin_003.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "48c89ee24ec0d670b7ad503bf67ace4d9e2f8da82f994c4f1e1c950a1e58468b",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_004",
+      "relative_path": "audio/zh/cn_pinyin_004.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "6ae6a45382a628038e0e4712d89329f366b95308bb64f553cbb3d40fbe16746c",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_005",
+      "relative_path": "audio/zh/cn_pinyin_005.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "1f9f34874914a051a815785326dc96cdd9e814ae803664d5a5c0134fc2330126",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_006",
+      "relative_path": "audio/zh/cn_pinyin_006.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "65fc6c8c38e5ecc5dd52153e05e723a8e4bddba659711b609b7fe7abe6cea561",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_007",
+      "relative_path": "audio/zh/cn_pinyin_007.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "dd1c663bb2721e62d3ddb77e9ff8f329aaaa9b3c7aef088ae51074b8c9addbe6",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_008",
+      "relative_path": "audio/zh/cn_pinyin_008.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1235,
+      "sha256": "f8ca95a515d3612fbb5f2a5d7e62f444df193ea007234d8e10206e7fba10c98f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_009",
+      "relative_path": "audio/zh/cn_pinyin_009.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "bdbb9106659c4d97bf62661b37356cc06a7c70b4f49933d39476e90947fc5f55",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_010",
+      "relative_path": "audio/zh/cn_pinyin_010.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "ed2e37e3d1e8a413be4ec492354e69c83acce63bf12260a590e07bd86c513f2b",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_011",
+      "relative_path": "audio/zh/cn_pinyin_011.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "aad133765f00a6dc44045bd80329511ba720462983e61a523c72b7231ed591ec",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_012",
+      "relative_path": "audio/zh/cn_pinyin_012.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "80500b24a198f7511eea8a8eab47062a0922dcbb16994a36f0b98f22199a55d6",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_013",
+      "relative_path": "audio/zh/cn_pinyin_013.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "88c35dc3bd15db133f6a1eb682cee04b1a8046919ffbc1adf24a41dd26733c0c",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_014",
+      "relative_path": "audio/zh/cn_pinyin_014.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "6140a0507dc7e89e31b01de8a30faf7167d2fbb9c860bf607747b2378edb51f3",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_015",
+      "relative_path": "audio/zh/cn_pinyin_015.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "4b37919e2afeabd9fa07d399f08f6496fa28b13e038e038fe8c6e3b2f624d779",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_016",
+      "relative_path": "audio/zh/cn_pinyin_016.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "1cfa4014b1b33c15b8ce4b6b6c8fd3b2caede06ff9fd7141675d43edc1d7ec57",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_017",
+      "relative_path": "audio/zh/cn_pinyin_017.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "d10f84aba7372d78c29d4c4b58dd2976855a996804c1d5b9be7a12a8f33e25af",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_018",
+      "relative_path": "audio/zh/cn_pinyin_018.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "e914fb520f2a78e5963beed7cb8477306fc0ed5719beab969ea6584b7796420f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_019",
+      "relative_path": "audio/zh/cn_pinyin_019.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "f6cfcc958bf53db2691bd61a40c7d519b6c7c4cfcb0ae19bcae3db040b8c8350",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_pinyin_020",
+      "relative_path": "audio/zh/cn_pinyin_020.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1190,
+      "sha256": "7b3a7b878b8d7d20b83c881f1a0bfc9f99fff4c6386af8063f0a2e23433d58d9",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_037",
+      "relative_path": "audio/zh/cn_poetry_037.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "988d67b494c8faa3f862b2209f8b8f9c8861c26e068f9d8d92d3ef6f7f320cdb",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_038",
+      "relative_path": "audio/zh/cn_poetry_038.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "684d8aac954d0341027dff0ef84e4ab4c53971bfb6dff30734fb8bba1490c292",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_039",
+      "relative_path": "audio/zh/cn_poetry_039.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "316b928ae611c6b6602c9e4c0eaebe5dd4bb5a43983b8ac87a93520a549de5e7",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_040",
+      "relative_path": "audio/zh/cn_poetry_040.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "ed672e8b472dd97318c049e65129789a508d754123772d6b0a48220b1d57b49b",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_041",
+      "relative_path": "audio/zh/cn_poetry_041.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "da0ea1c963b0e11474d91feeaecb4ed1d9323b313868d6033f40e1a27911ae4c",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_042",
+      "relative_path": "audio/zh/cn_poetry_042.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "7173a7d6616f8aefce44889ea7b3a600bcbee0b86253a9d3394993e8d475e739",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_043",
+      "relative_path": "audio/zh/cn_poetry_043.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "5938e379b9bfba58158e2952688e1ad8c463bfe30b27307f2f88bb869560269f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_044",
+      "relative_path": "audio/zh/cn_poetry_044.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "16bc067e6b60868508d458b6683f553c442ca75ba13aa93408eb5fc78eede6ff",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_045",
+      "relative_path": "audio/zh/cn_poetry_045.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "e4c59d73105c9b00e8f88bf7afa62c82be3fd7248f2ffbc1615e1fa6dc9010ec",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_046",
+      "relative_path": "audio/zh/cn_poetry_046.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "9b7e67ebb58172974d3e4305faf20f2c072af5c7b75e451f3af39a5847a7668c",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_047",
+      "relative_path": "audio/zh/cn_poetry_047.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "0f42a2ac862883264ad12e2d5b83696ffa7698d7739ac54cb18692d37be44643",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_048",
+      "relative_path": "audio/zh/cn_poetry_048.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "4d82d3dcdf4cc8e6fbcffe6920b0d639be581672a602d25e1daecfa244caf8aa",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_049",
+      "relative_path": "audio/zh/cn_poetry_049.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "a236267959b4aa7394a9ed26baaa59551e9d4dbf4199d73db31ea895973dfef2",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_050",
+      "relative_path": "audio/zh/cn_poetry_050.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "f263d656e7d23a5b594a4d9e4d94e8b84d57bd2e5db3f9a3ca3158a53a434f85",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_051",
+      "relative_path": "audio/zh/cn_poetry_051.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1460,
+      "sha256": "ffca7ba60a81bd591bbcf419eb24c73ed2160b341f39e301034b0c95a1bb44d1",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_052",
+      "relative_path": "audio/zh/cn_poetry_052.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "e3768be71e6913fda2d300b468db3747d470b7508c0fe20aac55556b2cabeaae",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_poetry_053",
+      "relative_path": "audio/zh/cn_poetry_053.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1415,
+      "sha256": "844d45488b883dee1b7025088c33597302e6136a002b6ce19b221a7a27e6893e",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_054",
+      "relative_path": "audio/zh/cn_word_choice_054.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "f3e6297752b997abd4e905637b6ae325ed3d848b6b414d2e32db81bd8b7f376f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_055",
+      "relative_path": "audio/zh/cn_word_choice_055.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "717233a69aa6c0e239cbb61d07acd03797ca055aee9956ccfa1c286b73613fd1",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_056",
+      "relative_path": "audio/zh/cn_word_choice_056.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "662afb4dfe802206c2730600e6bada47298da0570a976f61fb5baacffd1c4c5e",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_057",
+      "relative_path": "audio/zh/cn_word_choice_057.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1370,
+      "sha256": "ea51fdad532cf0aec999effd1d124d1525c6e0a87adf928d67ff826e1667e765",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_058",
+      "relative_path": "audio/zh/cn_word_choice_058.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1235,
+      "sha256": "dbb487a022d5324c3c61a1734cfed50d33b973a5d1ee9938ef3f7288f67cfe32",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_059",
+      "relative_path": "audio/zh/cn_word_choice_059.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "34bd654d69edc34447651dc0351f5711783748e876bbe82e793d1721d47900c0",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_060",
+      "relative_path": "audio/zh/cn_word_choice_060.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "8dcc9bf43dd904f5e2a7fcad51c9c6316defa355a09224d1594786a23cc3569f",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_061",
+      "relative_path": "audio/zh/cn_word_choice_061.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "cc3884f6c6424b4ec3975d978fe65809c5cd5ed1626a35e0ad547a4053deb8d8",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_062",
+      "relative_path": "audio/zh/cn_word_choice_062.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1325,
+      "sha256": "d085d4f69d4661a2dd9b40055d35eedc131fd551c8a35048a65193d0109195db",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_063",
+      "relative_path": "audio/zh/cn_word_choice_063.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1235,
+      "sha256": "0a7013b99200c1b8a36349f7e7dd24c0208d992a9aba3cdf927995caa7711e61",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_064",
+      "relative_path": "audio/zh/cn_word_choice_064.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "2cf131836ae8fa7a381a3d5e80c8b5896eadf9a1d4c977d644e529f057c63e83",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_065",
+      "relative_path": "audio/zh/cn_word_choice_065.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "6c6be155ec4b0f0f4de3c334eaf62e9cb3367c9e62354a817c8bd0866f91b4b9",
+      "asset_version": "multi-1.4.0-en-zh-math"
+    },
+    {
+      "audio_id": "zh_cn_word_choice_066",
+      "relative_path": "audio/zh/cn_word_choice_066.mp3",
+      "language": "zh",
+      "voice_name": "XiaoxiaoNeural",
+      "duration_ms": 1280,
+      "sha256": "f218e45449e820eb868db1eb093afa895cb7c1bb94e4f2ce5111a627c47b763e",
+      "asset_version": "multi-1.4.0-en-zh-math"
     }
   ]
 }

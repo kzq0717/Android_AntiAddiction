@@ -171,47 +171,72 @@
             android:textColor="@color/tv_text_primary"
             android:textSize="18sp" />
 
+        <!-- Row 1: Primary Actions (Start Multi-Subject Quiz + Launch TV Apps) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/btn_start_quiz"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
-                android:layout_weight="1"
-                android:background="@drawable/tv_focus_card"
+                android:layout_height="68dp"
+                android:layout_weight="1.2"
+                android:background="@drawable/tv_primary_cta"
                 android:focusable="true"
                 android:nextFocusRight="@id/btn_open_apps"
+                android:nextFocusDown="@id/btn_subject_cycle"
                 android:text="@string/btn_start_quiz"
                 android:textColor="@color/tv_text_primary"
-                android:textSize="20sp" />
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btn_open_apps"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="68dp"
                 android:layout_marginStart="16dp"
                 android:layout_weight="1"
                 android:background="@drawable/tv_focus_card"
                 android:focusable="true"
                 android:nextFocusLeft="@id/btn_start_quiz"
-                android:nextFocusRight="@id/btn_grade_cycle"
+                android:nextFocusDown="@id/btn_grade_cycle"
                 android:text="@string/btn_open_apps"
                 android:textColor="@color/tv_text_primary"
                 android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Row 2: Subject Switcher (English/Chinese/Math) + Grade Switcher + Parent Controls -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_subject_cycle"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:background="@drawable/tv_focus_card"
+                android:focusable="true"
+                android:nextFocusUp="@id/btn_start_quiz"
+                android:nextFocusRight="@id/btn_grade_cycle"
+                android:text="@string/btn_subject_default"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="18sp" />
 
             <Button
                 android:id="@+id/btn_grade_cycle"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
-                android:layout_marginStart="12dp"
+                android:layout_height="60dp"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
                 android:background="@drawable/tv_focus_card"
                 android:focusable="true"
-                android:nextFocusLeft="@id/btn_open_apps"
+                android:nextFocusUp="@id/btn_open_apps"
+                android:nextFocusLeft="@id/btn_subject_cycle"
                 android:nextFocusRight="@id/btn_parent_controls"
                 android:text="@string/btn_grade_default"
                 android:textColor="@color/tv_text_primary"
@@ -220,11 +245,12 @@
             <Button
                 android:id="@+id/btn_parent_controls"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
-                android:layout_marginStart="12dp"
+                android:layout_height="60dp"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
                 android:background="@drawable/tv_focus_card"
                 android:focusable="true"
+                android:nextFocusUp="@id/btn_open_apps"
                 android:nextFocusLeft="@id/btn_grade_cycle"
                 android:text="@string/btn_parent_controls"
                 android:textColor="@color/tv_accent"

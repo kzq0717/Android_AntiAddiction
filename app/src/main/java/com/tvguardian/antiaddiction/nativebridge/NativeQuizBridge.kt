@@ -2,6 +2,7 @@ package com.tvguardian.antiaddiction.nativebridge
 
 import com.tvguardian.antiaddiction.domain.policy.AppPolicy
 import com.tvguardian.antiaddiction.domain.policy.QuestionType
+import com.tvguardian.antiaddiction.domain.policy.SubjectCode
 import org.json.JSONObject
 
 data class NativeCandidateDto(
@@ -57,7 +58,8 @@ object NativeQuizBridge {
     fun buildRound(
         grade: Int,
         seed: Long,
-        candidates: List<NativeCandidateDto>
+        candidates: List<NativeCandidateDto>,
+        subject: SubjectCode = SubjectCode.ENGLISH
     ): NativeRoundResult {
         if (!libraryLoaded) {
             return NativeRoundResult.Failure("INTERNAL_ERROR", "Native tvquiz_core library not loaded")
@@ -70,7 +72,7 @@ object NativeQuizBridge {
             )
         }
 
-        val quotas = AppPolicy.typeQuotasForGrade(grade).joinToString(",")
+        val quotas = AppPolicy.typeQuotasFor(subject, grade).joinToString(",")
         val sb = StringBuilder()
         sb.append(AppPolicy.CONTENT_SCHEMA_VERSION).append('|')
             .append(AppPolicy.NATIVE_ENGINE_VERSION).append('|')
