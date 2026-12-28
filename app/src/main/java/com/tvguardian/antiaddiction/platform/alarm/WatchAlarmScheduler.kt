@@ -14,6 +14,9 @@ import com.tvguardian.antiaddiction.data.local.TimeLedgerEntity
 import com.tvguardian.antiaddiction.data.local.UserDatabase
 import com.tvguardian.antiaddiction.domain.policy.LedgerEventType
 import com.tvguardian.antiaddiction.domain.policy.WeekKeyCalculator
+import com.tvguardian.antiaddiction.platform.boot.BootGuardPreferences
+import com.tvguardian.antiaddiction.platform.guard.TvGuardService
+import com.tvguardian.antiaddiction.platform.guard.TvPermissionHelper
 import com.tvguardian.antiaddiction.platform.kiosk.KioskPolicyController
 import com.tvguardian.antiaddiction.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
@@ -124,6 +127,29 @@ class WatchEndReceiver : BroadcastReceiver() {
                 val kiosk = KioskPolicyController(context)
                 if (kiosk.isDeviceOwner()) {
                     kiosk.returnToStudyOnly()
+                }
+
+                // Ordinary Home TV Guard: immediately bring MainActivity back if overlay/BAL permits and notify TvGuardService.
+                val prefs = BootGuardPreferences(context)
+                if (prefs.isGuardEnabled() && prefs.hasParentPin() && !prefs.isTransientExitActive()) {
+                    TvGuardService.ensureStarted(context)
+                    TvGuardService.notifyForegroundChanged(context)
+                    if (TvPermissionHelper.canDrawOverlays(context)) {
+                        try {
+                            val pullIntent = Intent(context, MainActivity::class.java).apply {
+                                addFlags(
+                                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                                        Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                                        Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                                )
+                                putExtra(TvGuardService.EXTRA_GUARD_INTERCEPT_REASON, "WATCH_EXPIRED")
+                            }
+                            context.startActivity(pullIntent)
+                        } catch (_: Throwable) {
+                            // Fallback notification & TvGuardService overlay handle display.
+                        }
+                    }
                 }
 
                 // Soft Home & Managed Kiosk: post visible expiry notification (never rely solely on background BAL).

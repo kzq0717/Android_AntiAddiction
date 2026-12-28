@@ -14,6 +14,8 @@ import com.tvguardian.antiaddiction.data.local.UserDatabase
 import com.tvguardian.antiaddiction.domain.policy.LedgerEventType
 import com.tvguardian.antiaddiction.domain.policy.WeekKeyCalculator
 import com.tvguardian.antiaddiction.platform.alarm.WatchAlarmScheduler
+import com.tvguardian.antiaddiction.platform.guard.GuardRuntimeState
+import com.tvguardian.antiaddiction.platform.guard.TvGuardService
 import com.tvguardian.antiaddiction.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,8 +23,10 @@ import kotlinx.coroutines.launch
 
 /**
  * Handles TV reboot, quick-boot (STR), package update, and clock changes:
- * 1. Reconciles any active WatchSession in Room so expired time is settled cleanly.
- * 2. Auto-launches MainActivity when BootGuardPreferences.isAutoStartEnabled() is true,
+ * 1. Resets any per-boot temporary parent exit flag on reboot so anti-addiction never stays disabled.
+ * 2. Starts TvGuardService (foreground UsageStats/Overlay guard) when armed.
+ * 3. Reconciles any active WatchSession in Room so expired time is settled cleanly.
+ * 4. Auto-launches MainActivity when BootGuardPreferences.isAutoStartEnabled() is true,
  *    with a high-priority full-screen boot notification fallback on Android 10+ BAL-restricted TVs.
  */
 class BootReceiver : BroadcastReceiver() {
@@ -36,7 +40,21 @@ class BootReceiver : BroadcastReceiver() {
         }
 
         val bootPrefs = BootGuardPreferences(context)
-        if (BootLaunchPolicy.shouldAutoLaunchOnAction(action, bootPrefs.isAutoStartEnabled())) {
+        if (action in BootLaunchPolicy.REBOOT_ONLY_ACTIONS) {
+            bootPrefs.clearTransientExit()
+            GuardRuntimeState.clearSettingsBypass()
+        }
+
+        val guardShouldRun = bootPrefs.isGuardEnabled() &&
+            bootPrefs.hasParentPin() &&
+            !bootPrefs.isTransientExitActive()
+        if (guardShouldRun) {
+            TvGuardService.ensureStarted(context)
+        }
+
+        if (BootLaunchPolicy.shouldAutoLaunchOnAction(action, bootPrefs.isAutoStartEnabled()) &&
+            !bootPrefs.isTransientExitActive()
+        ) {
             launchMainActivityOnBoot(context)
         }
 

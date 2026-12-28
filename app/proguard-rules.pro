@@ -10,6 +10,8 @@
 -keep class com.tvguardian.antiaddiction.platform.alarm.WatchEndReceiver { *; }
 -keep class com.tvguardian.antiaddiction.platform.boot.BootReceiver { *; }
 -keep class com.tvguardian.antiaddiction.platform.kiosk.GuardianDeviceAdminReceiver { *; }
+-keep class com.tvguardian.antiaddiction.platform.guard.TvGuardService { *; }
+-keep class com.tvguardian.antiaddiction.platform.guard.GuardianAccessibilityService { *; }
 
 # Keep Room generated implementations and entities
 -keep class * extends androidx.room.RoomDatabase

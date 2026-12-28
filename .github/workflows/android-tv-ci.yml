@@ -139,9 +139,9 @@ jobs:
       - name: Collect Release Artifacts & SHA-256 Checksums
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/tvguardian-android-tv-v1.4.0-release.apk
-          cp app/build/outputs/bundle/release/app-release.aab dist/tvguardian-android-tv-v1.4.0-release.aab
-          cp app/build/outputs/apk/debug/app-debug.apk dist/tvguardian-android-tv-v1.4.0-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/tvguardian-android-tv-v1.5.0-release.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/tvguardian-android-tv-v1.5.0-release.aab
+          cp app/build/outputs/apk/debug/app-debug.apk dist/tvguardian-android-tv-v1.5.0-debug.apk
           (cd dist && sha256sum * > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
@@ -150,8 +150,8 @@ jobs:
         with:
           name: tvguardian-android-tv-release
           path: |
-            dist/tvguardian-android-tv-v1.4.0-release.apk
-            dist/tvguardian-android-tv-v1.4.0-release.aab
+            dist/tvguardian-android-tv-v1.5.0-release.apk
+            dist/tvguardian-android-tv-v1.5.0-release.aab
             dist/SHA256SUMS.txt
           retention-days: 30
 
@@ -159,7 +159,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tvguardian-android-tv-debug
-          path: dist/tvguardian-android-tv-v1.4.0-debug.apk
+          path: dist/tvguardian-android-tv-v1.5.0-debug.apk
           retention-days: 14
 
       - name: Publish GitHub Release
@@ -171,7 +171,7 @@ jobs:
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             TAG_NAME="${GITHUB_REF_NAME}"
           else
-            TAG_NAME="v1.4.0-tv"
+            TAG_NAME="v1.5.0-tv"
           fi
 
           if [[ "${TVGUARDIAN_SIGNING_MODE:-ci-ephemeral}" == "production" ]]; then
@@ -185,24 +185,25 @@ jobs:
 
           基于 \`${GITHUB_REF_NAME}\`（\`${GITHUB_SHA:0:8}\`）自动构建并通过全部 4 阶段 Android TV 兼容性门禁。
 
-          ### V1.4.0 重点新增：语文 & 数学全学段（1–9 年级）离线题库与学科切换
-          - **三学科全覆盖（英语 / 语文 / 数学）**：离线 SQLite 题库新增统编版语文（字音字形、成语俗语、古诗文名句、词义语境、文学常识）与人教/北师大版数学（口算与运算、分数与比例、方程与代数、几何与图形、生活应用题），共 615 道全量校验离线题目，覆盖小学 1 年级至初中 9 年级。
-          - **遥控器一键切换学科**：学习主页新增 **「切换学科：英语 / 语文 / 数学」** 遥控器按钮，各学科严格按 1–9 年级固定 30 题配比由 C++20 原生引擎确定性出题，并独立记录错题与答题进度。
-          - **继承 V1.3.1 核心能力**：保留开机自启动守护、家长 6 位密码安全退出中心、硬件绑定授权、以及 Android 5.0+（含海尔/小米/海信/TCL 32位与64位电视）全架构兼容。
+          ### V1.5.0 重点更新：纯本地免联网 + 家用电视（创维/海尔）防沉迷与重启保活增强
+          - **纯本地免联网直进主页**：移除启动在线授权门禁，断网/冷开机不再退回未授权退出页，彻底堵住断网绕过漏洞。
+          - **家用电视前台守卫服务（`TvGuardService`）**：结合悬浮窗（`SYSTEM_ALERT_WINDOW`）+ 应用使用情况（`UsageStats`）+ 可选无障碍守卫（`GuardianAccessibilityService`），看视频到期立即强行拉回答题页（并支持全屏遥控器遮罩兜底），未授权打开娱乐应用或原厂桌面时自动拦截。
+          - **重启自动恢复守卫**：家长「临时退出到原桌面」仅本轮开机有效，电视重启（含断电/STR休眠）后自动重新武装防沉迷守护。
+          - **首次体检与保活向导**：内置针对创维（酷开）/海尔家用电视的一键权限体检与引导（悬浮窗、使用情况、无障碍保活、开机自启/电池白名单、默认桌面与精确闹钟）。
+          - **继承 V1.4.0 能力**：离线英语/语文/数学 1–9 年级三学科题库、C++20 确定性抽题与错题周末门禁、Android 5.0+（32位/64位）兼容。
 
           ### 附件说明
-          - \`tvguardian-android-tv-v1.4.0-release.apk\`：全架构兼容版 Release 安装包（推荐 U 盘或手机无线推送安装）。
-          - \`tvguardian-android-tv-v1.4.0-release.aab\`：Android App Bundle 分发包。
-          - \`tvguardian-android-tv-v1.4.0-debug.apk\`：调试安装包。
+          - \`tvguardian-android-tv-v1.5.0-release.apk\`：全架构兼容版 Release 安装包（推荐 U 盘或 ADB 安装）。
+          - \`tvguardian-android-tv-v1.5.0-release.aab\`：Android App Bundle 分发包。
+          - \`tvguardian-android-tv-v1.5.0-debug.apk\`：调试安装包。
           - \`SHA256SUMS.txt\`：安装包 SHA-256 校验值。
 
-          ### 签名与服务端配置说明
+          ### 签名说明
           ${SIGNING_NOTE}
-          如需将客户端指向自有授权服务域名，请在仓库 Settings → Variables 配置 \`TVGUARDIAN_LICENSE_API_URL\` 后重新运行构建。
 
           ### 安装方式
-          - **U 盘安装**：将 \`tvguardian-android-tv-v1.4.0-release.apk\` 复制到 FAT32 格式 U 盘根目录，插入电视 USB 口安装。
-          - **ADB 安装**：\`adb connect <电视IP>:5555 && adb install -r tvguardian-android-tv-v1.4.0-release.apk\`
+          - **U 盘安装**：将 \`tvguardian-android-tv-v1.5.0-release.apk\` 复制到 FAT32 格式 U 盘根目录，插入电视 USB 口安装。
+          - **ADB 安装**：\`adb connect <电视IP>:5555 && adb install -r tvguardian-android-tv-v1.5.0-release.apk\`
 
           ### SHA-256 Checksums
           \`\`\`text
@@ -211,9 +212,9 @@ jobs:
           EOF
 
           ASSETS=(
-            "dist/tvguardian-android-tv-v1.4.0-release.apk"
-            "dist/tvguardian-android-tv-v1.4.0-release.aab"
-            "dist/tvguardian-android-tv-v1.4.0-debug.apk"
+            "dist/tvguardian-android-tv-v1.5.0-release.apk"
+            "dist/tvguardian-android-tv-v1.5.0-release.aab"
+            "dist/tvguardian-android-tv-v1.5.0-debug.apk"
             "dist/SHA256SUMS.txt"
           )
 

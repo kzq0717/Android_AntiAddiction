@@ -12,6 +12,10 @@ import com.tvguardian.antiaddiction.domain.policy.WeekKeyCalculator
 import com.tvguardian.antiaddiction.platform.boot.BootLaunchPolicy
 import com.tvguardian.antiaddiction.platform.capability.ControlMode
 import com.tvguardian.antiaddiction.platform.capability.ControlModeResolver
+import com.tvguardian.antiaddiction.platform.guard.GuardDecision
+import com.tvguardian.antiaddiction.platform.guard.GuardEvaluationInput
+import com.tvguardian.antiaddiction.platform.guard.GuardPolicyEvaluator
+import com.tvguardian.antiaddiction.platform.guard.RebootStateChecker
 import com.tvguardian.antiaddiction.platform.input.RemoteKeyDebouncer
 import com.tvguardian.antiaddiction.security.license.HardwareDeviceIdProvider
 import com.tvguardian.antiaddiction.security.license.LicenseStatus
@@ -246,5 +250,91 @@ class CorePoliciesTest {
         assertFalse(BootLaunchPolicy.shouldAutoLaunchOnAction("android.intent.action.BOOT_COMPLETED", false))
         assertFalse(BootLaunchPolicy.shouldAutoLaunchOnAction("android.intent.action.TIME_SET", true))
         assertFalse(BootLaunchPolicy.shouldAutoLaunchOnAction(null, true))
+    }
+
+    @Test
+    fun rebootStateCheckerResetsTransientExitAfterTvReboot() {
+        assertTrue(
+            RebootStateChecker.isSameBootSession(
+                savedExitActive = true,
+                savedBootCount = 12,
+                currentBootCount = 12,
+                savedExitElapsedMs = 50_000L,
+                currentElapsedMs = 90_000L
+            )
+        )
+        assertFalse(
+            RebootStateChecker.isSameBootSession(
+                savedExitActive = true,
+                savedBootCount = 12,
+                currentBootCount = 13,
+                savedExitElapsedMs = 50_000L,
+                currentElapsedMs = 90_000L
+            )
+        )
+        // Fallback for API 21-23 without BOOT_COUNT: elapsedRealtime resets on reboot
+        assertFalse(
+            RebootStateChecker.isSameBootSession(
+                savedExitActive = true,
+                savedBootCount = -1,
+                currentBootCount = -1,
+                savedExitElapsedMs = 120_000L,
+                currentElapsedMs = 8_000L
+            )
+        )
+    }
+
+    @Test
+    fun guardPolicyEvaluatorEnforcesHomeTvProtectionRules() {
+        val own = "com.tvguardian.antiaddiction"
+        val oemHomes = setOf("com.tianci.movieplatform", "com.haier.tv.launcher")
+        val base = GuardEvaluationInput(
+            foregroundPackage = "com.qiyi.video",
+            ownPackage = own,
+            guardEnabled = true,
+            hasParentPin = true,
+            transientExitActive = false,
+            superModeActive = false,
+            settingsBypassActive = false,
+            protectSettings = true,
+            interceptOemHome = true,
+            allowedWatchPackage = null,
+            remainingWatchSeconds = 0,
+            saturdayReviewRequired = false,
+            oemHomePackages = oemHomes
+        )
+
+        // Never blocks before Parent PIN is set, or during transient parent exit / super mode
+        assertEquals(GuardDecision.Allow, GuardPolicyEvaluator.evaluate(base.copy(hasParentPin = false)))
+        assertEquals(GuardDecision.Allow, GuardPolicyEvaluator.evaluate(base.copy(transientExitActive = true)))
+        assertEquals(GuardDecision.Allow, GuardPolicyEvaluator.evaluate(base.copy(superModeActive = true)))
+
+        // Blocks third-party video apps and OEM launchers when no time remains
+        assertTrue(GuardPolicyEvaluator.evaluate(base) is GuardDecision.Intercept)
+        assertTrue(GuardPolicyEvaluator.evaluate(base.copy(foregroundPackage = "com.tianci.movieplatform")) is GuardDecision.Intercept)
+
+        // Allows OEM launcher only if parent disabled OEM home interception
+        assertEquals(
+            GuardDecision.Allow,
+            GuardPolicyEvaluator.evaluate(base.copy(foregroundPackage = "com.haier.tv.launcher", interceptOemHome = false))
+        )
+
+        // Allows the authorized watch app while watch time remains, but blocks other apps
+        val watching = base.copy(allowedWatchPackage = "com.qiyi.video", remainingWatchSeconds = 300)
+        assertEquals(GuardDecision.Allow, GuardPolicyEvaluator.evaluate(watching))
+        assertTrue(GuardPolicyEvaluator.evaluate(watching.copy(foregroundPackage = "com.tencent.qqlivetv")) is GuardDecision.Intercept)
+
+        // Saturday gate overrides remaining watch balance
+        assertTrue(GuardPolicyEvaluator.evaluate(watching.copy(saturdayReviewRequired = true)) is GuardDecision.Intercept)
+
+        // Settings protected unless parent granted bypass
+        assertTrue(GuardPolicyEvaluator.evaluate(base.copy(foregroundPackage = "com.android.settings")) is GuardDecision.Intercept)
+        assertEquals(
+            GuardDecision.Allow,
+            GuardPolicyEvaluator.evaluate(base.copy(foregroundPackage = "com.android.settings", settingsBypassActive = true))
+        )
+
+        // System UI never blocked
+        assertEquals(GuardDecision.Allow, GuardPolicyEvaluator.evaluate(base.copy(foregroundPackage = "com.android.systemui")))
     }
 }
